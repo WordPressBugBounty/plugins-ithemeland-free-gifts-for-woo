@@ -94,7 +94,7 @@ class iThemeland_cart_hook
     public function change_price_gift_product($cart_item_data, $cart_item_key)
     {
 
-        if (isset($cart_item_data['it_free_gift'])) {
+        if (isset($cart_item_data['it_free_gift']) && \ITFreeGift\frontend\classes\services\apply_rule\GiftCartValidation::valid_metadata($cart_item_data['it_free_gift'])) {
             $price = apply_filters('itfreegift_gift_product_price', $cart_item_data['it_free_gift']['price'], $cart_item_key, $cart_item_data);
 
             $cart_item_data['data']->update_meta_data('has_dynamic_price', true);
@@ -195,7 +195,7 @@ class iThemeland_cart_hook
         }
 
         foreach ($cart_object->cart_contents as $key => $value) {
-            if (! isset($value['it_free_gift'])) {
+            if (! isset($value['it_free_gift']) || !\ITFreeGift\frontend\classes\services\apply_rule\GiftCartValidation::valid_metadata($value['it_free_gift'])) {
                 continue;
             }
 

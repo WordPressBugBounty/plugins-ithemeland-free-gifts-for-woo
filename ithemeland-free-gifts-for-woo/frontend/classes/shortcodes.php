@@ -121,13 +121,13 @@ class iThemeland_front_shortcodes
      * */
     public function shortcode_gift_products($atts, $content)
     {
-        if (itfreegift_is_cart_page() && ($this->settings['position'] ?? 'none') === 'none') {
-            return;
-        }
-
-        $is_checkout_context = $this->rendering_checkout || itfreegift_is_checkout_page();
-
-        if ($is_checkout_context && ($this->settings['checkout_position'] ?? 'none') === 'none') {
+        $explicit_context = is_array($atts) && in_array($atts['context'] ?? '', ['cart', 'checkout'], true) ? $atts['context'] : '';
+        $is_cart_page = itfreegift_is_cart_page();
+        $is_checkout_context = $this->rendering_checkout || itfreegift_is_checkout_page() || (!$is_cart_page && $explicit_context === 'checkout');
+        $is_cart_context = !$is_checkout_context && ($explicit_context === 'cart' || $is_cart_page);
+        // None is the page's master display switch, including manually placed gifts and AJAX refreshes.
+        if (($is_checkout_context && ($this->settings['checkout_position'] ?? 'none') === 'none')
+            || ($is_cart_context && ($this->settings['position'] ?? 'none') === 'none')) {
             return;
         }
 
@@ -161,12 +161,12 @@ class iThemeland_front_shortcodes
         );
 
         $atts_shortcode['type'] = $this->normalize_gift_layout($atts_shortcode['type']);
+        if (iThemeland_enqueue_css_js::has_candidate_gift_context()) iThemeland_enqueue_css_js::enqueue_layout($atts_shortcode['type']);
 
         $flag = true;
         $gift_items = $this->check_rule_condition->pw_get_gift_for_cart_checkout();
 
         if (empty($gift_items)) {
-            itfreegift_get_template('shortcode-layout.php', ['data_args' => []]);
             $flag = false;
         } else {
             $this->gift_item_key = $gift_items;
@@ -198,7 +198,7 @@ class iThemeland_front_shortcodes
             }
         }
 
-        echo wp_kses('<span class="itg-shortoces-products" data-type="' . esc_attr($atts_shortcode['type']) . '"  >', Sanitizer::allowed_html());
+        echo wp_kses('<span class="itg-shortoces-products" data-type="' . esc_attr($atts_shortcode['type']) . '" data-wgbl-context="' . ($is_checkout_context ? 'checkout' : 'cart') . '"  >', Sanitizer::allowed_html());
 
         if ($flag) {
             $args_data = [
@@ -217,6 +217,10 @@ class iThemeland_front_shortcodes
             ];
 
             itfreegift_get_template('shortcode-layout.php', $rule_products);
+        } else {
+            // Keep the empty-state message inside the refreshable wrapper so
+            // it is replaced together with the next eligible gift display.
+            itfreegift_get_template('shortcode-layout.php', ['data_args' => []]);
         }
         echo '</span>';
         return;
@@ -251,7 +255,7 @@ class iThemeland_front_shortcodes
         $type = $this->normalize_gift_layout($raw_type);
 
         $this->rendering_checkout = true;
-        $this->shortcode_gift_products(['type' => $type], '');
+        $this->shortcode_gift_products(['type' => $type, 'context' => 'checkout'], '');
         $this->rendering_checkout = false;
         wp_die();
     }

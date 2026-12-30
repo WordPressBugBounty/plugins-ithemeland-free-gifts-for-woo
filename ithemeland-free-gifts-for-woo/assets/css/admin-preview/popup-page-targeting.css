@@ -1,0 +1,36 @@
+
+#wgb-settings .wgb-page-targeting{float:none;clear:both;position:relative;box-sizing:border-box;width:100%;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;margin:0 0 20px;padding:20px;border:1px solid #e0daee;border-radius:9px;background:#fff;color:#211b37}
+#wgb-settings .wgb-page-targeting h3{font-size:16px;margin:0 0 6px}
+#wgb-settings .wgb-page-targeting p{font-size:12px;color:#777187;margin:0 0 16px}
+#wgb-settings .wgb-page-targeting [hidden]{display:none!important}
+#wgb-settings .wgb-page-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#wgb-settings .wgb-page-card{float:none;width:auto;min-width:0;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:11px 10px;border:1px solid #deddeb;border-radius:7px;cursor:pointer;font-size:13px;color:#111}
+#wgb-settings .wgb-page-card:has(input:checked){border-color:#9476ff;background:#f4f0ff;color:#111}
+#wgb-settings .wgb-page-card input{position:absolute;inset-inline-start:9px;top:9px;margin:0;accent-color:#6842ff}
+#wgb-settings .wgb-page-card .wgb-page-card-icon{display:block;flex-shrink:0;width:30px;height:30px;color:#111!important}
+#wgb-settings .wgb-other-pages{display:flex;align-items:center;flex-wrap:wrap;gap:9px;align-content:start;border-inline-start:1px solid #ece8f3;padding-inline-start:20px;margin:0;padding-top:0}
+#wgb-settings .wgb-other-pages h4{flex-basis:100%;font-size:13px;margin:0 0 3px}
+#wgb-settings .wgb-page-chips{display:contents}
+#wgb-settings .wgb-page-targeting button{float:none;width:auto;min-height:32px;padding:6px 12px;border-radius:5px;font:inherit;font-size:12px;cursor:pointer}
+#wgb-settings .wgb-page-chip{background:#eee7ff;color:#5132a8;border:1px solid transparent}
+#wgb-settings .wgb-add-pages{border:1px solid #7950ed;color:#6842ff;background:#fff}
+#wgb-settings .wgb-page-picker{position:fixed;inset-inline-end:auto;z-index:100010;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;width:360px;box-sizing:border-box;padding:16px;border:1px solid #d9d1e9;border-radius:9px;box-shadow:0 8px 24px #30204424;background:#fff}
+#wgb-settings .wgb-page-picker-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#wgb-settings .wgb-page-picker-close{border:0;background:transparent;color:#625771;font-size:20px!important;padding:0 6px!important}
+#wgb-settings .wgb-page-search{float:none;width:100%;max-width:none;margin:0 0 10px;box-sizing:border-box}
+#wgb-settings .wgb-page-results{max-height:240px;min-height:0;flex:1 1 auto;overflow:auto}
+#wgb-settings .wgb-page-results label{float:none;display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:10px 7px;font-size:13px;cursor:pointer}
+#wgb-settings .wgb-page-results label:has(input:checked){background:#f2edff;border-radius:5px}
+#wgb-settings .wgb-page-apply{width:100%!important;background:#6842ff;color:#fff;border:1px solid #6842ff;margin-top:12px}
+#wgb-settings #wgb-popup-pages-error{color:#b32d2e;margin-top:12px;margin-bottom:0}
+#wgb-settings .wgb-page-targeting>h3,#wgb-settings .wgb-page-targeting>p{grid-column:1/-1}
+#wgb-settings .wgb-page-picker-heading,#wgb-settings .wgb-page-search,#wgb-settings .wgb-page-apply{flex-shrink:0}
+@media(max-width:600px){#wgb-settings .wgb-page-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#wgb-settings .wgb-page-targeting{padding:15px;grid-template-columns:minmax(0,1fr)}#wgb-settings .wgb-other-pages{border-inline-start:0;padding-inline-start:0;border-top:1px solid #ece8f3;margin-top:16px;padding-top:14px}}
+
+#wgb-settings .wgb-page-result-group{margin:10px 0 4px;padding:10px 7px 4px;border-top:1px solid #ece8f3;font-size:10px;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.4px;color:#777187}
+#wgb-settings .wgb-page-result-group:first-child{border-top:0;margin-top:0;padding-top:0}
+
+#wgb-settings .wgb-page-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;box-sizing:border-box;padding:5px 8px 5px 12px;border-radius:5px;font-size:12px;cursor:default}
+#wgb-settings .wgb-page-chip .wgb-page-chip-remove{display:inline-flex;align-items:center;justify-content:center;min-height:22px;width:22px;padding:0;border:0;background:transparent;color:inherit;font-size:14px;line-height:1;cursor:pointer}
+#wgb-settings .wgb-page-chip-remove:hover{background:#ded3fb}
+#wgb-settings .wgb-page-chip-remove:focus-visible{outline:2px solid #6842ff;outline-offset:1px}

@@ -1,0 +1,3 @@
+<?php defined('ABSPATH') || exit;
+$wgb_default_themes = ['notice'=>'minimal','popup'=>'minimal','progressbar'=>'classic'];
+$wgb_promotion_defaults = ['promotion_layout'=>'notice','themes'=>$wgb_default_themes,'theme_appearance'=>[],'get_products_template_visibility'=>'false','temp_get_product'=>'','per_page'=>5,'laptop_column'=>6,'tablet_column'=>6,'phone_column'=>4,'temp_bg_color'=>'#ffffff','temp_title_color'=>'#17141d','temp_title_bg_color'=>'#c8acff','temp_title_hover_color'=>'#dd2467','progressbar_bg_color'=>'#f1f1f1','progressbar_fill_color'=>'#6c4cff','progressbar_text_color'=>'#222222','button_colors'=>\ITFreeGift\classes\admin\catalog\ShortcodePreset::button_color_defaults()];

@@ -19,8 +19,8 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
                 <p><?php esc_html_e('Unlock advanced features, automation and priority support with GIFTiT Pro.', 'ithemeland-free-gifts-for-woo') ?></p>
             </div>
             <div class="wgb-license-btn-row">
-                <a class="wgb-license-btn wgb-license-btn-outline" href="https://demo.ithemelandco.com/free-gift-admin-demo/?utm_source=<?php echo esc_url(get_site_url()); ?>&utm_medium=web_links&utm_campaign=user-lite-buy"><?php esc_html_e('View Live Demo', 'ithemeland-free-gifts-for-woo') ?></a>
-                <a class="wgb-license-btn wgb-license-btn-success" href="https://ithemelandco.com/cart/?add-to-cart=18676/?utm_source=<?php echo esc_url(get_site_url()); ?>&utm_medium=web_links&utm_campaign=user-lite-buy"><?php esc_html_e('Upgrade to Pro', 'ithemeland-free-gifts-for-woo') ?></a>
+                <a class="wgb-license-btn wgb-license-btn-outline" href="https://demo.ithemelandco.com/free-gift-admin-demo/?utm_source=free-plugin&utm_medium=web_links&utm_campaign=user-lite-buy"><?php esc_html_e('View Live Demo', 'ithemeland-free-gifts-for-woo') ?></a>
+                <a class="wgb-license-btn wgb-license-btn-success" href="https://ithemelandco.com/cart/?add-to-cart=18676&utm_source=free-plugin&utm_medium=web_links&utm_campaign=user-lite-buy"><?php esc_html_e('Upgrade to Pro', 'ithemeland-free-gifts-for-woo') ?></a>
             </div>
         </section>
 

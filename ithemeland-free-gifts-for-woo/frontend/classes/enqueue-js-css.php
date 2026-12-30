@@ -191,6 +191,14 @@ class iThemeland_enqueue_css_js
         self::$loaded['datatable'] = true;
         wp_enqueue_style('it-gift-datatables-style', plugin_dir_url_wc_advanced_gift . 'assets/css/datatables/jquery.dataTables.min.css', [], WGBL_VERSION);
         wp_enqueue_script('it-gift-datatables-js', plugin_dir_url_wc_advanced_gift . 'assets/js/datatables/jquery.dataTables.min.js', ['jquery'], WGBL_VERSION, true);
+        wp_enqueue_style('wgbl-datatables-compat', WGBL_CSS_URL . 'common/datatables-compat.css', ['it-gift-datatables-style'], WGBL_VERSION);
+        wp_enqueue_script('wgbl-datatables-compat', WGBL_JS_URL . 'common/datatables-compat.js', ['jquery', 'it-gift-datatables-js'], WGBL_VERSION, true);
+        // The gift initializer also runs after AJAX updates; guarantee the adapter is available.
+        $scripts = wp_scripts();
+        if (isset($scripts->registered['pw-gift-add-jquery-adv'])) {
+            $scripts->registered['pw-gift-add-jquery-adv']->deps[] = 'wgbl-datatables-compat';
+        }
+
     }
 
     public static function enqueue_dropdown()

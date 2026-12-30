@@ -1,0 +1,102 @@
+.wgb-shortcode-presets-page > .wgb-setting-page-titles {
+    margin-bottom: 10px;
+}
+
+.wgb-shortcode-presets-page > .wgb-setting-page-titles::after {
+    display: table;
+    clear: both;
+    content: "";
+}
+
+.wgb-preset-workspace {
+    clear: both;
+    float: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wgb-gift-legacy-display-settings.is-hidden {
+    display: none !important;
+}
+
+.wgb-promotion-classic-display-settings.is-hidden,
+.wgb-promotion-classic-display-settings[hidden] {
+    display: none !important;
+}
+
+.wgb-promotion-notice-only.is-hidden,
+.wgb-promotion-classic-notice-only.is-hidden,
+.wgb-promotion-classic-progress-only.is-hidden,
+.wgb-promotion-classic-button-color.is-hidden {
+    display: none !important;
+}
+
+/* Keep every Typography & Icon control aligned regardless of WordPress/theme
+ * admin styles applied to native number inputs and selects. */
+.wgb-preset-editor .wgb-promotion-typography-icon .wgb-promotion-control-grid > label {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+.wgb-preset-editor .wgb-promotion-typography-icon .wgb-promotion-control-grid input[type="number"],
+.wgb-preset-editor .wgb-promotion-typography-icon .wgb-promotion-control-grid select {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+}
+
+.wgb-preset-identity {
+    align-items: start;
+}
+
+.wgb-preset-identity label {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.wgb-preset-identity label > span {
+    min-height: 18px;
+}
+
+.wgb-preset-identity input[type="text"] {
+    margin: 0;
+}
+
+.wgb-preset-empty-state {
+    display: flex;
+    min-height: 560px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+    color: #6f7688;
+}
+
+.wgb-preset-empty-state > .dashicons {
+    width: 70px;
+    height: 70px;
+    font-size: 40px;
+    line-height: 70px;
+    border-radius: 50%;
+    background: #eeeaff;
+    color: #6245ed;
+    margin-bottom: 14px;
+}
+
+.wgb-preset-empty-state h2 {
+    margin: 0 0 8px;
+    color: #24293a;
+}
+
+.wgb-preset-empty-state p {
+    max-width: 480px;
+    margin: 0 0 20px;
+    line-height: 1.7;
+}

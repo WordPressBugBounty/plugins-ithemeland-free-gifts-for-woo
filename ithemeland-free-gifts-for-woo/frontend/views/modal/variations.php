@@ -98,9 +98,7 @@ foreach ($products_ids as $itfreegift_product_id) :
         ];
         ?>
         <a class="<?php echo esc_attr(implode(' ', itfreegift_get_gift_product_add_to_cart_classes($settings))); ?>" data-gift_id="<?php echo esc_attr($itfreegift_gift_id); ?>" data-product_id="<?php echo esc_attr($itfreegift_product_id); ?>" data-rule_id="<?php echo esc_attr($uid); ?>" href="<?php echo esc_url(itfreegift_get_gift_product_add_to_cart_url($itfreegift_gift_data, '')); ?>">
-            <div class="wgb-loading-icon wgb-d-none">
-                <div class="wgb-spinner wgb-spinner--2"></div>
-            </div>
+            <span class="wgb-loading-icon wgb-d-none"><span class="wgb-spinner wgb-spinner--2"></span></span>
             <?php esc_html_e('Add Gift', 'ithemeland-free-gifts-for-woo'); ?>
             <?php //echo esc_html($itfreegift_add_gift_label); 
             ?>

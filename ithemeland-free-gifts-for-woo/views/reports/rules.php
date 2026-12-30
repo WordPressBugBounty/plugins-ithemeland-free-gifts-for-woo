@@ -7,9 +7,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
     <div class="wgb-tabs wgb-tabs-main">
         <div class="wgb-tabs-navigation">
             <nav class="wgb-tabs-navbar">
-                <ul class="wgb-tabs-list" data-content-id="wgb-main-tabs-contents">
-                    <?php include WGBL_VIEWS_DIR . 'layout/tabs_title.php' ?>
-                </ul>
+                <?php include WGBL_VIEWS_DIR . 'layout/main-navigation.php'; ?>
             </nav>
         </div>
         <div class="wgb-tabs-contents" id="wgb-main-tabs-contents">

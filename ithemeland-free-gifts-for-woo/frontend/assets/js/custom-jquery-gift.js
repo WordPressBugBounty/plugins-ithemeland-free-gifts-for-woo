@@ -12,7 +12,7 @@ jQuery(document).ready(function ($) {
 
     //DataTable
     if (jQuery("html").find(".it-gift-products-table").length > 0 && jQuery.fn.DataTable) {
-        jQuery(".it-gift-products-table").DataTable({
+        jQuery(".it-gift-products-table").DataTable(window.WGBLDataTables.options({
             ordering: false,
             bDestroy: true,
             language: {
@@ -25,16 +25,16 @@ jQuery(document).ready(function ($) {
                     last: pw_wc_gift_adv_ajax.language_last,
                 },
             },
-        });
+        }));
         if (jQuery.fn.scrollbar) jQuery(".scrollbar-macosx").scrollbar();
     }
 
     jQuery(document.body).on("updated_cart_totals", function () {
         if (jQuery("html").find(".it-gift-products-table").length > 0 && jQuery.fn.DataTable) {
-            jQuery(".it-gift-products-table").DataTable({
+            jQuery(".it-gift-products-table").DataTable(window.WGBLDataTables.options({
                 ordering: false,
                 bDestroy: true,
-            });
+            }));
         }
 
         //DropDown
@@ -467,7 +467,16 @@ jQuery(document).ready(function ($) {
 
             // Check for success from the server
             if (response && response.success) {
-                updateCart(response.data.notice ? response.data.notice : "");
+                try {
+                    await updateCart(response.data.notice ? response.data.notice : "");
+                } catch (error) {
+                    // The gift was accepted already. Still refresh its display
+                    // if WooCommerce's secondary Store API update fails.
+                    if (window.console) console.warn("Cart synchronization failed.", error);
+                }
+                if (pw_wc_gift_adv_ajax.is_block_cart) {
+                    $(document.body).trigger("itfreegift_cart_gift_added");
+                }
 
                 // WooCommerce refreshes checkout totals after an AJAX add, but it
                 // does not re-render third-party gift blocks/shortcodes. Refresh
@@ -554,10 +563,10 @@ jQuery(document).ready(function ($) {
             );
 
             if ($.fn.DataTable) {
-                $(".it-gift-products-table").DataTable({
+                $(".it-gift-products-table").DataTable(window.WGBLDataTables.options({
                     ordering: false,
                     bDestroy: true,
-                });
+                }));
             }
 
             $(document.body).trigger("it-enhanced-carousel");
@@ -624,7 +633,7 @@ jQuery(document).ready(function ($) {
     function updateCart(notice) {
         if (pw_wc_gift_adv_ajax.is_block_cart || pw_wc_gift_adv_ajax.is_block_checkout) {
             if (window.wc && window.wc.blocksCheckout) {
-                window.wc.blocksCheckout
+                return window.wc.blocksCheckout
                     .extensionCartUpdate({
                         namespace: "wgb-free-gifts",
                         data: {

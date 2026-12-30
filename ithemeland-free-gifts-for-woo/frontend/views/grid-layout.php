@@ -115,9 +115,7 @@ do_action('itfreegift_before_gift_products_content');
                                         ?>
                                             <div class="wgb-add-gift-btn btn-select-gift-button"
                                                 data-rule-id="<?php echo esc_attr($itfreegift_gift_product['rule_id']); ?>" data-id="<?php echo esc_attr($itfreegift_gift_product['product_id']); ?>">
-                                                <div class="wgb-loading-icon wgb-d-none">
-                                                    <div class="wgb-spinner wgb-spinner--2"></div>
-                                                </div>
+                                                <span class="wgb-loading-icon wgb-d-none"><span class="wgb-spinner wgb-spinner--2"></span></span>
                                                 <?php echo esc_html($itfreegift_select_gift); ?>
                                             </div>
                                         <?php
@@ -134,9 +132,7 @@ do_action('itfreegift_before_gift_products_content');
                                                 data-product_id="<?php echo esc_attr($itfreegift_gift_product['product_id']); ?>"
                                                 data-rule_id="<?php echo esc_attr($itfreegift_gift_product['rule_id']); ?>"
                                                 href="<?php echo esc_url(itfreegift_get_gift_product_add_to_cart_url($itfreegift_gift_data)); ?>">
-                                                <div class="wgb-loading-icon wgb-d-none">
-                                                    <div class="wgb-spinner wgb-spinner--2"></div>
-                                                </div>
+                                                <span class="wgb-loading-icon wgb-d-none"><span class="wgb-spinner wgb-spinner--2"></span></span>
                                                 <?php echo esc_html($itfreegift_add_gift_label); ?>
                                             </a>
                                         <?php

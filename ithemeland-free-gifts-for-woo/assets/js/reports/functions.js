@@ -146,7 +146,7 @@ function wgbSetRulesPageItems(data) {
 
             // init DataTable
             if (!--rulesLength) {
-                table.DataTable(WGBL_REPORTS_DATA.dataTableOptions);
+                table.DataTable(window.WGBLDataTables.options(WGBL_REPORTS_DATA.dataTableOptions));
                 wgbHideButtonLoading();
 
                 // remove skeleton loading
@@ -193,7 +193,7 @@ function wgbSetOrdersPageItems(data) {
 
             // init DataTable
             if (!--ordersLength) {
-                table.DataTable(WGBL_REPORTS_DATA.dataTableOptions);
+                table.DataTable(window.WGBLDataTables.options(WGBL_REPORTS_DATA.dataTableOptions));
                 wgbHideButtonLoading();
 
                 // remove skeleton loading
@@ -230,7 +230,7 @@ function wgbSetAllCustomersPageItems(data) {
 
             // init DataTable
             if (!--customersLength) {
-                table.DataTable(WGBL_REPORTS_DATA.dataTableOptions);
+                table.DataTable(window.WGBLDataTables.options(WGBL_REPORTS_DATA.dataTableOptions));
                 wgbHideButtonLoading();
 
                 // remove skeleton loading
@@ -264,7 +264,7 @@ function wgbSetUsedRulesByCustomerPageItems(data) {
 
             // init DataTable
             if (!--length) {
-                table.DataTable(WGBL_REPORTS_DATA.dataTableOptions);
+                table.DataTable(window.WGBLDataTables.options(WGBL_REPORTS_DATA.dataTableOptions));
                 wgbHideButtonLoading();
 
                 // remove skeleton loading
@@ -302,7 +302,7 @@ function wgbSetProductsPageItems(data) {
 
             // init DataTable
             if (!--length) {
-                table.DataTable(WGBL_REPORTS_DATA.dataTableOptions);
+                table.DataTable(window.WGBLDataTables.options(WGBL_REPORTS_DATA.dataTableOptions));
                 wgbHideButtonLoading();
 
                 // remove skeleton loading
@@ -336,7 +336,7 @@ function wgbSetGottenGiftsByCustomerPageItems(data) {
 
             // init DataTable
             if (!--length) {
-                table.DataTable(WGBL_REPORTS_DATA.dataTableOptions);
+                table.DataTable(window.WGBLDataTables.options(WGBL_REPORTS_DATA.dataTableOptions));
                 wgbHideButtonLoading();
 
                 // remove skeleton loading

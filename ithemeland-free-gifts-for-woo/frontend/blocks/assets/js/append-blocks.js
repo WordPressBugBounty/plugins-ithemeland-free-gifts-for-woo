@@ -134,16 +134,10 @@
             },
         };
 
-        // Register inner block of free gifts in the cart block.
         blocks.registerBlockType(FreeGiftsBlock.cartSchema.name, {
             ...FreeGiftsBlock.cartSchema,
-            edit: FreeGiftsBlock.edit,
-            save: FreeGiftsBlock.save,
-        });
-
-        // Register inner block of free gifts in the checkout block.
-        blocks.registerBlockType(FreeGiftsBlock.checkoutSchema.name, {
-            ...FreeGiftsBlock.checkoutSchema,
+            title: "Free Gifts",
+            parent: ["woocommerce/cart-items-block", "woocommerce/checkout-fields-block"],
             edit: FreeGiftsBlock.edit,
             save: FreeGiftsBlock.save,
         });

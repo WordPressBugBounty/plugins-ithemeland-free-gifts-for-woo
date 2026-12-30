@@ -18,7 +18,7 @@ if (! defined('ABSPATH')) {
 <li>
     <a class="<?php echo (isset($_GET['tab']) && $_GET['tab'] == 'shortcodes') ? 'selected' : ''; //phpcs:ignore 
                 ?>" data-content="shortcodes" data-type="main-tab" href="<?php echo esc_url(WGBL_MAIN_PAGE . '&tab=shortcodes'); ?>">
-        <?php esc_html_e('Shortcodes', 'ithemeland-free-gifts-for-woo'); ?>
+        <?php esc_html_e('Shortcode', 'ithemeland-free-gifts-for-woo'); ?>
     </a>
 </li>
 <li>

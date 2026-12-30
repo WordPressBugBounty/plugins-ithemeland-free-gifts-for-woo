@@ -7,9 +7,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
     <div class="wgb-tabs wgb-tabs-main">
         <div class="wgb-tabs-navigation">
             <nav class="wgb-tabs-navbar">
-                <ul class="wgb-tabs-list" data-content-id="wgb-main-tabs-contents">
-                    <?php include WGBL_VIEWS_DIR . 'layout/tabs_title.php' ?>
-                </ul>
+                <?php include WGBL_VIEWS_DIR . 'layout/main-navigation.php'; ?>
             </nav>
         </div>
         <div class="wgb-tabs-contents" id="wgb-main-tabs-contents">
@@ -133,89 +131,16 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
                                     <p class="wgb-description"><?php esc_html_e('Display price for gifts are added to cart', 'ithemeland-free-gifts-for-woo'); ?></p>
                                 </div>
 
-                                <div class="wgb-form-group">
-                                    <label for="wgb-settings-show-popup"><?php esc_html_e('Show Popup after page load', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626;">In Pro Version</span></label>
-                                    <input type="hidden" name="settings[popup_auto_load]" value="false">
-                                    <input type="checkbox" name="settings[popup_auto_load]" id="wgb-settings-show-popup" value="true" <?php echo (!empty($itfreegift_settings['popup_auto_load']) && $itfreegift_settings['popup_auto_load'] == 'true') ? 'checked="checked"' : '' ?>>
-                                    <p class="wgb-description"><?php esc_html_e('Display Free Gifts If were Available', 'ithemeland-free-gifts-for-woo'); ?></p>
-                                </div>
+                                
 
-                                <div class="wgb-form-group wgb-settings-show-popup-dependent">
-                                    <label for="wgb-settings-layout-popup"><?php esc_html_e('Layout popup', 'ithemeland-free-gifts-for-woo'); ?></label>
-                                    <select name="settings[layout_popup]" id="wgb-settings-layout-popup">
-                                        <option value="carousel" <?php echo (!empty($itfreegift_settings['layout_popup']) && $itfreegift_settings['layout_popup'] == 'carousel') ? 'selected' : '' ?>>
-                                            <?php esc_html_e("Carousel", 'ithemeland-free-gifts-for-woo'); ?>
-                                        </option>
-                                        <option value="list" <?php echo (!empty($itfreegift_settings['layout_popup']) && $itfreegift_settings['layout_popup'] == 'list') ? 'selected' : '' ?>>
-                                            <?php esc_html_e('List', 'ithemeland-free-gifts-for-woo'); ?>
-                                        </option>
-                                        <option value="grid" <?php echo (!empty($itfreegift_settings['layout_popup']) && $itfreegift_settings['layout_popup'] == 'grid') ? 'selected' : '' ?>>
-                                            <?php esc_html_e('Grid', 'ithemeland-free-gifts-for-woo'); ?>
-                                        </option>
-                                    </select>
-                                </div>
+                                
 
-                                <div class="wgb-form-group wgb-settings-show-popup-dependent">
-                                    <label for="wgb-settings-popup-pages"><?php esc_html_e('Choose pages to show the popup', 'ithemeland-free-gifts-for-woo'); ?></label>
-                                    <div class="wgb-select2-container">
-                                        <select name="settings[popup_pages][]" id="wgb-settings-popup-pages" class="wgb-select2" multiple="multiple" data-placeholder="<?php esc_html_e('Select pages...', 'ithemeland-free-gifts-for-woo'); ?>">
-                                            <option value="cart" <?php echo (!empty($itfreegift_settings['popup_pages']) && in_array('cart', $itfreegift_settings['popup_pages'])) ? 'selected' : ''; ?>><?php esc_html_e('Cart Page', 'ithemeland-free-gifts-for-woo'); ?></option>
-                                            <option value="shop" <?php echo (!empty($itfreegift_settings['popup_pages']) && in_array('shop', $itfreegift_settings['popup_pages'])) ? 'selected' : ''; ?>><?php esc_html_e('Shop Page', 'ithemeland-free-gifts-for-woo'); ?></option>
-                                            <option value="product" <?php echo (!empty($itfreegift_settings['popup_pages']) && in_array('product', $itfreegift_settings['popup_pages'])) ? 'selected' : ''; ?>><?php esc_html_e('Product Page', 'ithemeland-free-gifts-for-woo'); ?></option>
-                                            <option value="checkout" <?php echo (!empty($itfreegift_settings['popup_pages']) && in_array('checkout', $itfreegift_settings['popup_pages'])) ? 'selected' : ''; ?>><?php esc_html_e('Checkout Page', 'ithemeland-free-gifts-for-woo'); ?></option>
-                                        </select>
-                                    </div>
-                                </div>
+                                
 
-                                <div class="wgb-form-group">
-                                    <h3 style="font-size: 15px; font-weight: 600; margin-top: 15px;"><?php esc_html_e('"Add Gift" Button', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626;">In Pro Version</span></h3>
-                                    <hr style="margin:1px 0 5px 0 !important; width: 20%;">
-                                </div>
-                                <div class="wgb-form-group">
-                                    <label style="line-height: 61px;"><?php esc_html_e('Text Color', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626;">In Pro Version</span></label>
-                                    <div class="wgb-settings-display-add-gift-color-container">
-                                        <span><?php esc_html_e('Color', 'ithemeland-free-gifts-for-woo'); ?></span>
-                                        <div>
-                                            <input type="color" placeholder="<?php esc_html_e('Text Color', 'ithemeland-free-gifts-for-woo'); ?> ..." name="settings[add_gift_text_color]" value="<?php echo (isset($itfreegift_settings['add_gift_text_color'])) ? esc_attr($itfreegift_settings['add_gift_text_color']) : '#e4003b'; ?>">
-                                        </div>
-                                    </div>
-                                    <div class="wgb-settings-display-add-gift-color-container">
-                                        <span><?php esc_html_e('Hover', 'ithemeland-free-gifts-for-woo'); ?></span>
-                                        <div>
-                                            <input type="color" placeholder="<?php esc_html_e('Text Hover Color', 'ithemeland-free-gifts-for-woo'); ?> ..." name="settings[add_gift_text_color_hover]" value="<?php echo (isset($itfreegift_settings['add_gift_text_color_hover'])) ? esc_attr($itfreegift_settings['add_gift_text_color_hover']) : '#fff'; ?>">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="wgb-form-group">
-                                    <label style="line-height: 61px;"><?php esc_html_e('Background Color', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626;">In Pro Version</span></label>
-                                    <div class="wgb-settings-display-add-gift-color-container">
-                                        <span><?php esc_html_e('Color', 'ithemeland-free-gifts-for-woo'); ?></span>
-                                        <div>
-                                            <input type="color" placeholder="<?php esc_html_e('Background Color', 'ithemeland-free-gifts-for-woo'); ?> ..." name="settings[add_gift_background]" value="<?php echo (isset($itfreegift_settings['add_gift_background'])) ? esc_attr($itfreegift_settings['add_gift_background']) : '#fff'; ?>">
-                                        </div>
-                                    </div>
-                                    <div class="wgb-settings-display-add-gift-color-container">
-                                        <span><?php esc_html_e('Hover', 'ithemeland-free-gifts-for-woo'); ?></span>
-                                        <div>
-                                            <input type="color" placeholder="<?php esc_html_e('Background Hover Color', 'ithemeland-free-gifts-for-woo'); ?> ..." name="settings[add_gift_background_hover]" value="<?php echo (isset($itfreegift_settings['add_gift_background_hover'])) ? esc_attr($itfreegift_settings['add_gift_background_hover']) : '#e4003b'; ?>">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="wgb-form-group">
-                                    <label style="line-height: 61px;"><?php esc_html_e('Border Color', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626;">In Pro Version</span></label>
-                                    <div class="wgb-settings-display-add-gift-color-container">
-                                        <span><?php esc_html_e('Color', 'ithemeland-free-gifts-for-woo'); ?></span>
-                                        <div>
-                                            <input type="color" placeholder="<?php esc_html_e('Border Color', 'ithemeland-free-gifts-for-woo'); ?> ..." name="settings[add_gift_border_color]" value="<?php echo (isset($itfreegift_settings['add_gift_border_color'])) ? esc_attr($itfreegift_settings['add_gift_border_color']) : '#e4003b'; ?>">
-                                        </div>
-                                    </div>
-                                    <div class="wgb-settings-display-add-gift-color-container">
-                                        <span><?php esc_html_e('Hover', 'ithemeland-free-gifts-for-woo'); ?></span>
-                                        <div>
-                                            <input type="color" placeholder="<?php esc_html_e('Border Hover Color', 'ithemeland-free-gifts-for-woo'); ?> ..." name="settings[add_gift_border_color_hover]" value="<?php echo (isset($itfreegift_settings['add_gift_border_color_hover'])) ? esc_attr($itfreegift_settings['add_gift_border_color_hover']) : '#e4003b'; ?>">
-                                        </div>
-                                    </div>
-                                </div>
+                                
+                                
+                                
+                                
 
                                 <!-- <div class="wgb-form-group">
                                                 <label for="wgb-settings-show-description-gift"><?php esc_html_e('Show Price rule Description in customer emails', 'ithemeland-free-gifts-for-woo'); ?></label>
@@ -233,7 +158,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
                                         </div> -->
                             </div>
                             <div class="wgb-col-12">
-                                <button type="submit" class="wgb-button wgb-button-blue wgb-float-left wgb-mt10"><?php esc_html_e("Save Changes", 'ithemeland-free-gifts-for-woo'); ?></button>
+                                <div class="wgb-settings-save-anchor"><button data-wgb-save data-wgb-settings-save type="submit" class="wgb-button wgb-button-blue wgb-float-left wgb-mt10"><?php esc_html_e("Save Changes", 'ithemeland-free-gifts-for-woo'); ?></button></div><div class="wgb-settings-save-bar" hidden></div>
                             </div>
                         </form>
                     </div>

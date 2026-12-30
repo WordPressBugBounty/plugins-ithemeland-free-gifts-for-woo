@@ -1,0 +1,62 @@
+/* Keep selected labels and their remove control in separate layout slots.
+ * Select2/SelectWoo styles from other plugins may use absolute-positioned buttons.
+ * Support both the bundled span control and newer button/display-span markup.
+ */
+body #wgb-body .select2-container .select2-selection--multiple .select2-selection__choice {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 5px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: start !important;
+}
+
+body #wgb-body .select2-container .select2-selection--multiple .select2-selection__choice__remove {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    float: none !important;
+    display: inline-flex !important;
+    flex: 0 0 14px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 14px !important;
+    min-width: 14px !important;
+    max-width: 14px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font: inherit !important;
+    font-weight: bold !important;
+    line-height: 1 !important;
+    text-indent: 0 !important;
+    cursor: pointer;
+}
+
+body #wgb-body .select2-container .select2-selection--multiple .select2-selection__choice__display {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+body #wgb-body .select2-container .select2-selection--multiple .select2-selection__choice__remove:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+}
+
+body #wgb-body .select2-container--disabled .select2-selection--multiple .select2-selection__choice__remove {
+    display: none !important;
+}

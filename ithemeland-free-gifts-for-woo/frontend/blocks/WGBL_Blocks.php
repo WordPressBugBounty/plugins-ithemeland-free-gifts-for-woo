@@ -37,6 +37,8 @@ class WGBL_Blocks
 
 
         add_action('wp_enqueue_scripts', [$this, 'enqueue_cart_scripts']);
+        add_filter('render_block_woocommerce/cart', [$this, 'render_automatic_gifts'], 20, 2);
+        add_filter('render_block_woocommerce/checkout', [$this, 'render_automatic_gifts'], 20, 2);
 
         add_action('wp_ajax_update_block_cart_content', [$this, 'update_block_cart_content']);
         add_action('wp_ajax_nopriv_update_block_cart_content', [$this, 'update_block_cart_content']);
@@ -77,31 +79,77 @@ class WGBL_Blocks
         wp_register_style('it-gift-datatables-style', plugin_dir_url_wc_advanced_gift . 'assets/css/datatables/jquery.dataTables.min.css', ['it-gift-style'], WGBL_VERSION);
     }
 
+    /** Manual page content owns placement; automatic gifts stay outside React roots. */
+    public function render_automatic_gifts($content, $block)
+    {
+        if (is_admin() || is_feed()) return $content;
+        $context = ($block['blockName'] ?? '') === 'woocommerce/checkout' ? 'checkout' : 'cart';
+        if (($context === 'cart' && !is_cart()) || ($context === 'checkout' && !is_checkout())) return $content;
+        if (self::page_has_manual_gift() || self::contains_gift($block, true)
+            || strpos($content, 'itg-shortoces-products') !== false
+            || strpos($content, 'wp-block-wgb-wc-gift') !== false) return $content;
+        $settings = itfreegift_get_settings();
+        $position = $settings[$context === 'checkout' ? 'checkout_position' : 'position'] ?? 'none';
+        if ($position === 'none' || $position === 'custom_hook') return $content;
+        $layout = $settings[$context === 'checkout' ? 'checkout_layout' : 'layout'] ?? 'carousel';
+        if ($context === 'cart' && $position === 'beside_coupon') $layout = 'dropdown';
+        if (!in_array($layout, ['carousel', 'grid', 'datatable', 'dropdown'], true)) $layout = 'carousel';
+        $html = '<div class="wp-block-wgb-wc-gift" data-wgbl-auto-context="' . esc_attr($context) . '">'
+            . do_shortcode('[itg_gift_products type="' . $layout . '" context="' . $context . '"]') . '</div>';
+        $before = $context === 'cart' ? $position === 'above_cart' : $position !== 'after_checkout_billing_form';
+        return $before ? $html . $content : $content . $html;
+    }
+
+    /** Shared by storefront placement and the corresponding Settings notice. */
+    public static function page_has_manual_gift($include_inline = true, $page_id = 0)
+    {
+        if (!$page_id) $page_id = get_queried_object_id();
+        if (!$page_id) return false;
+        return self::contains_gift(['innerBlocks' => parse_blocks((string) get_post_field('post_content', $page_id))], $include_inline);
+    }
+
+    private static function contains_gift($block, $include_inline, $visited = [])
+    {
+        $name = $block['blockName'] ?? '';
+        if ($name === 'wgb/wc-gift') return $include_inline;
+        if (in_array($name, ['wgb/gift-carousel', 'wgb/gift-grid', 'wgb/gift-datatable'], true)) return true;
+        if ($name === 'core/block' && !empty($block['attrs']['ref'])) {
+            $ref = (int) $block['attrs']['ref'];
+            if (empty($visited[$ref])) {
+                $visited[$ref] = true;
+                if (self::contains_gift(['innerBlocks' => parse_blocks((string) get_post_field('post_content', $ref))], $include_inline, $visited)) return true;
+            }
+        }
+        // Ignore literal examples and escaped shortcodes, which do not render gifts.
+        if (!in_array($name, ['core/code', 'core/preformatted'], true)) {
+            $html = $block['innerHTML'] ?? '';
+            if (strpos($html, '[itg_gift_products') !== false
+                && preg_match_all('/' . get_shortcode_regex(['itg_gift_products']) . '/s', $html, $matches, PREG_SET_ORDER)) {
+                foreach ($matches as $match) {
+                    if (!(($match[1] ?? '') === '[' && ($match[6] ?? '') === ']')) return true;
+                }
+            }
+        }
+        foreach ((array) ($block['innerBlocks'] ?? []) as $child) {
+            if (self::contains_gift($child, $include_inline, $visited)) return true;
+        }
+        return false;
+    }
+
     public function enqueue_cart_scripts()
     {
-        if (!is_cart() || !itfreegift_is_block_cart()) {
-            return;
+        if ((!is_cart() && !is_checkout()) || (!itfreegift_is_block_cart() && !itfreegift_is_block_checkout())) return;
+        $context = is_checkout() ? 'checkout' : 'cart';
+        $settings = itfreegift_get_settings();
+        $layout = $settings[$context === 'checkout' ? 'checkout_layout' : 'layout'] ?? 'carousel';
+        if (\iThemeland_enqueue_css_js::has_candidate_gift_context()) {
+            \iThemeland_enqueue_css_js::enqueue_layout($layout);
         }
-
-        list($block_name, $layout) = self::get_layout_from_setting('', '');
-        if (!$block_name || !$layout || !\iThemeland_enqueue_css_js::has_candidate_gift_context()) {
-            return;
-        }
-
-        \iThemeland_enqueue_css_js::enqueue_layout($layout);
-
-        // Then enqueue our script with jQuery dependency
-        wp_enqueue_script(
-            'wgb-cart-updates',
-            WGBL_FRONTEND_URL . 'blocks/assets/js/cart-updates.js',
-            ['jquery'],
-            WGBL_VERSION,
-            true
-        );
-
+        wp_enqueue_script('wgb-cart-updates', WGBL_FRONTEND_URL . 'blocks/assets/js/cart-updates.js', ['jquery'], filemtime(WGBL_FRONTEND_DIR . 'blocks/assets/js/cart-updates.js'), true);
         wp_localize_script('wgb-cart-updates', 'wgb_vars', [
             'ajaxurl' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('update_block_cart_content')
+            'nonce' => wp_create_nonce('update_block_cart_content'),
+            'context' => $context,
         ]);
     }
 
@@ -119,7 +167,7 @@ class WGBL_Blocks
         }
 
         // Enqueue our script that will handle block appending
-        wp_enqueue_script('wgb-append-blocks', WGBL_FRONTEND_URL . 'blocks/assets/js/append-blocks.js', ['wp-blocks', 'wp-dom-ready', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-hooks', 'wp-i18n', 'wp-block-editor'], WGBL_VERSION, true);
+        wp_enqueue_script('wgb-append-blocks', WGBL_FRONTEND_URL . 'blocks/assets/js/append-blocks.js', ['wp-blocks', 'wp-dom-ready', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-hooks', 'wp-i18n', 'wp-block-editor'], filemtime(WGBL_FRONTEND_DIR . 'blocks/assets/js/append-blocks.js'), true);
 
         $block_html = $this->get_free_gifts_preview_html();
 
@@ -133,29 +181,11 @@ class WGBL_Blocks
 
     private static function get_layout_from_setting($register_block_name, $register_layout)
     {
-        // Get the layout setting
+        // Saved manual blocks remain renderable even when automatic placement is None.
         $settings = get_option('wgb_settings', []);
-        $layout = isset($settings['layout']) ? $settings['layout'] : '';
-        $position = isset($settings['position']) ? $settings['position'] : '';
-
-        if ($position === 'bottom_cart') {
-
-
-            if (empty($layout)) {
-                return [null, null];
-            }
-
-            // Since all layouts use the same block name, we can simplify this
-            $block_name = 'wgb/wc-gift';
-
-            // Validate that the layout is one of our supported types
-            if (!in_array($layout, ['carousel', 'grid', 'datatable'])) {
-                return [null, null];
-            }
-
-            return [$block_name, $layout];
-        }
-        return false;
+        $layout = $settings['layout'] ?? 'carousel';
+        if (!in_array($layout, ['carousel', 'grid', 'datatable'], true)) $layout = 'carousel';
+        return ['wgb/wc-gift', $layout];
     }
 
     /**
@@ -180,6 +210,10 @@ class WGBL_Blocks
                 ]
             ],
             'render_callback' => function ($attributes, $content) use ($layout) {
+                $settings = itfreegift_get_settings();
+                $position_key = itfreegift_is_checkout_page() ? 'checkout_position' : 'position';
+                if (($settings[$position_key] ?? 'none') === 'none') return '';
+                // Every saved manual block retains its own placement; only automatic output is skipped.
                 // Execute the shortcode to render the block in the frontend
                 $shortcode = isset($attributes['content']) ? $attributes['content'] : "[itg_gift_products type=\"$layout\"]";
 
@@ -239,10 +273,21 @@ class WGBL_Blocks
     {
         check_ajax_referer('update_block_cart_content', 'security');
 
-        $settings = get_option('wgb_settings', []);
-        $layout = $settings['layout'] ?? 'grid';
+        $settings = itfreegift_get_settings();
+        $layout = isset($_REQUEST['type']) && is_string($_REQUEST['type'])
+            ? sanitize_key(wp_unslash($_REQUEST['type']))
+            : ($settings['layout'] ?? 'grid');
+        if (!in_array($layout, ['carousel', 'grid', 'datatable', 'dropdown'], true)) {
+            $layout = 'grid';
+        }
 
-        $shortcode = "[itg_gift_products type=\"$layout\"]";
+        $context = isset($_REQUEST['context']) && $_REQUEST['context'] === 'checkout' ? 'checkout' : 'cart';
+        $position_key = $context === 'checkout' ? 'checkout_position' : 'position';
+        if (($settings[$position_key] ?? 'none') === 'none') {
+            wp_send_json_success(['html' => '', 'disabled' => true]);
+            return;
+        }
+        $shortcode = '[itg_gift_products type="' . $layout . '" context="' . $context . '"]';
         $html = do_shortcode($shortcode);
 
         wp_send_json_success(['html' => $html]);

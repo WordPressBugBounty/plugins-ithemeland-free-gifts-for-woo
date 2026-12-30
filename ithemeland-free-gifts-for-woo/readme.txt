@@ -1,633 +1,337 @@
-=== GIFTiT - Free Gifts for WooCommerce ===
+=== Free Gifts for WooCommerce - GIFTiT ===
 Contributors: ithemelandco
 Donate link: https://ithemelandco.com/
-Tags: free gift, woocommerce gift, gift with purchase, buy one get one, bogo
+Tags: free gift, woocommerce gift, gift with purchase, woocommerce, bogo
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 4.6
+Tested up to: 7.2
+Stable tag: 4.7
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free Gifts for WooCommerce allows you to offer Free Gifts to your customers whenever they make a purchase on your site.
+WooCommerce free gift plugin for gift-with-purchase offers, free products, and cart subtotal rewards. Let shoppers choose their gifts.
 
 == Description ==
 
-**GIFTiT is a WooCommerce free gift plugin that helps you reward customers based on what they buy, how much they spend, and who they are.**
+**Free Gifts for WooCommerce - GIFTiT** by iThemeland is a WooCommerce free gift plugin that lets you offer free products as rewards and run gift-with-purchase promotions without writing code.
 
-With the free version, you can create straightforward gift promotions such as offering a specific free product or unlocking a gift when the cart subtotal reaches a certain amount.
+With GIFTiT Free, you can offer selected products as gifts, create a gift offer based on cart subtotal, schedule promotions, and let eligible shoppers choose their gifts. Use a grid, carousel, or dropdown to present gift products.
 
-When you need more advanced campaigns, **GIFTiT Pro** adds BOGO and Buy X Get Y offers, repeatable and tiered gifts, cheapest-product rewards, free shipping rewards, percentage discounts, advanced customer and cart conditions, automatic gifts, customer gift selection, more display options, reporting, and additional campaign controls.
+GIFTiT Pro extends the free plugin with Buy One Get One Free (BOGO), Buy X Get Y, automatic gifts, category-based offers, tiered rewards, advanced customer conditions, and more ways to present promotions.
 
-== What Can You Do With GIFTiT Free Version? ==
+[Live Demo](https://demo.ithemelandco.com/free-gift-admin-demo/) | [Documentation](https://ithemelandco.com/docs/free-gifts-for-woocommerce/) | [Video Tutorials](https://www.youtube.com/@ithemelandco) | [GIFTiT Pro](https://ithemelandco.com/plugins/free-gifts-for-woocommerce/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
-GIFTiT Free is designed for stores that need simple WooCommerce free gift campaigns without complex promotional rules.
+= Create Free Gift Promotions with GIFTiT Free =
 
-The free version includes two gift methods:
+The free version includes two gift rule methods:
 
-= 🎁 Simple Adjustment =
+**Simple**
+Choose the product or products you want to offer as gifts and set the number of gifts eligible customers may select. Use this method for promotional samples or a scheduled giveaway with purchase.
 
-Give customers a specific product as a free gift when the rule conditions are met.
+**Subtotal**
+Offer a free gift based on the WooCommerce cart subtotal. For example, set a rule for carts with a subtotal of $100 or more and allow the customer to select a free product. Choose the appropriate comparison operator and gift quantity.
 
-For example:
+= Free Features =
 
-* Add a free sample to qualifying orders.
-* Give a promotional product to eligible customers.
-* Offer a specific gift when a defined rule is matched.
-* Add a selected product as a free gift to qualifying WooCommerce orders.
+* Choose gift products and set the number of gifts available to eligible shoppers.
+* Create simple gift rules and cart subtotal-based campaigns.
+* Let shoppers select their gifts from the eligible products.
+* Schedule offers using date, time, date-and-time, or day-of-week conditions.
+* Display gift offers using grid, carousel, or dropdown layouts.
+* Manage rules and basic gift reporting in the WordPress dashboard.
+* Use WooCommerce gift promotions without requiring a coupon code for basic rules.
 
-This method works well when you already know exactly which product you want to offer as the gift.
+= Free Gift Promotion Examples =
 
-= 💰 Subtotal =
+* Offer a free sample with an eligible order using the Simple method.
+* Spend $100 or more and choose one free gift using the Subtotal method.
+* Run a weekend gift promotion using day-of-week conditions.
+* Schedule a holiday gift offer for a specific date range.
 
-Offer a free gift when the customer's cart reaches a specific subtotal.
+These examples use the free version. BOGO and rules that target the quantity of a particular product or category require GIFTiT Pro.
 
-For example:
+= How to Offer a Free Gift in WooCommerce =
 
-* Spend $100 → Get a free gift
-* Cart subtotal reaches $150 → Unlock Product X for free
+1. Install and activate Free Gifts for WooCommerce - GIFTiT with WooCommerce active.
+2. Open GIFTiT in your WordPress dashboard and create a gift rule.
+3. Give your rule a name and select Simple or Subtotal.
+4. Select the gift products and enter the number of gifts. For Subtotal, enter a spending threshold and comparison operator.
+5. Add any available scheduling conditions, then save and enable the rule.
+6. Test the offer as a shopper by adding products to the cart and checking the available gifts.
 
-Subtotal-based gifts can encourage customers to add more products to their cart before completing the order.
+See the [GIFTiT documentation](https://ithemelandco.com/docs/free-gifts-for-woocommerce/) for detailed setup instructions.
 
-== GIFTiT Free Features ==
+= Advanced WooCommerce Gift Promotions with GIFTiT Pro =
 
-With the free version, you can:
-
-* Create WooCommerce free gift rules.
-* Use the **Simple Adjustment** gift method.
-* Create **cart subtotal free gift** promotions.
-* Select products to use as free gifts.
-* Create basic conditions for gift eligibility.
-* Run simple gift-with-purchase campaigns.
-* Carousel, grid and dropdown layout for gift offer.
-* Date & time conditions.
-* Manage gift rules directly from your WordPress dashboard.
-* Start offering WooCommerce free gifts without upgrading to Pro.
-* Limited Reports & Statistics
-
-If your promotion is relatively simple, GIFTiT Free may be all you need.
-
-== Need More Advanced WooCommerce Free Gift Campaigns? ==
-
-**GIFTiT Pro** is designed for WooCommerce stores that want to go beyond simple gift rules. It gives you more control over what customers must buy, who qualifies, when the promotion is available, and what reward customers receive.
-
-Instead of treating promotion methods, conditions, and examples as separate concepts, the sections below show practical campaigns you can build with GIFTiT Pro.
+GIFTiT Pro extends the free plugin with advanced promotional methods, eligibility conditions, reward types, and greater control over gift selection. Create campaigns around what customers buy, who qualifies, and when or how they shop.
 
 [youtube https://youtu.be/QMs7YpJbWYo]
 
-[Get GIFTiT Pro](https://ithemelandco.com/plugins/free-gifts-for-woocommerce/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/)
+[Get GIFTiT Pro](https://ithemelandco.com/plugins/free-gifts-for-woocommerce/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
+= 1. Offer Free Gifts Based on What Customers Buy =
 
-### 1️⃣ Offer Free Gifts Based on What Customers Buy
+**Buy One Get One Free (BOGO) and Buy X Get X**
 
-Turn products, quantities, categories, and cart value into powerful gift incentives.
+Create same-product promotions with the Buy X Get X method. For example, buy one and receive another of the same product free, or buy two and get one free. Repeatable rules can increase the reward as qualifying quantities increase.
 
+[Learn how to create WooCommerce BOGO offers](https://ithemelandco.com/blog/woocommerce-buy-one-get-one-free/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
-#### 🔁 BOGO Offers (Buy One, Get One)
+**Buy X Get Y and Product-Based Gifts**
 
-Create classic [WooCommerce BOGO](https://ithemelandco.com/blog/woocommerce-buy-one-get-one-free/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/) deals  and repeatable same-product promotions for selected products.
+Reward the purchase of one product with a different gift: buy a laptop and get a wireless mouse free, or buy a camera and receive a memory card.
 
-Example:
+[Read the Buy X Get Y guide](https://ithemelandco.com/blog/woocommerce-buy-x-get-y-free-offer/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
-* Buy 1 → Get 1 Same Product Free
-* Buy 2 → Get 1 Same Product Free
-* Buy 3 → Get 1 More Same Product Free
+**Free Gifts Based on Cart Subtotal**
 
+Reward spending with a gift at a qualifying subtotal. The Subtotal method is available in Free; Pro adds advanced conditions and Subtotal Repeat. For example, give one gift for each qualifying $100 increment.
 
-#### 🎯 Buy X, Get Y as a Free Gift
+**Quantity-Based, Bulk and Tiered Gifts**
 
-Use one product, category, or qualifying purchase to unlock a different product as the free gift.
+Use Bulk Quantity, Bulk Pricing, and Tiered Quantity to configure rewards based on purchase quantities or value. For example, buy three eligible items and receive one gift, or unlock a different reward when the qualifying quantity increases.
 
-Example:
+[Explore tiered quantity gift promotions](https://ithemelandco.com/blog/offer-free-gifts-based-on-tiered-quantity/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
-* Buy a Laptop → Get a Wireless Mouse Free
-* Buy a Camera → Get a Memory Card Free
+**Category, Attribute and Variation-Based Gifts**
 
-[Read the Buy X Get Y guide](https://ithemelandco.com/blog/woocommerce-buy-x-get-y-free-offer/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/)
+Create campaigns for specific product categories, variations, tags, or attributes. For example, buy from the Shoes category and unlock free socks, or choose an eligible variation as a gift.
 
+**Group of Products**
 
-#### 💰 Spend More, Get Rewarded
+Use the Group of Products method to configure promotions that reward customers with a group of gift products.
 
-Increase customers’ cart value by unlocking gifts at specific spending thresholds.
+**Cheapest Item as a Free Gift**
 
-Example:
+Reward customers with the lowest-priced eligible item instead of requiring a fixed gift product. For example, buy three qualifying items and get the cheapest one free.
 
-* Spend $100 → Get a Free Gift
-* Spend $200 → Get 2 Gifts
-* Spend $500 → Unlock a Premium Gift
+[Read the cheapest cart item guide](https://ithemelandco.com/blog/woocommerce-cheapest-cart-item-as-gift/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
+**Free Shipping or Percentage Discounts**
 
-#### 🛒 Buy More, Get More Free Gifts
+Offer free shipping when the customer meets a rule, or use a percentage discount as a reward where supported. For example, unlock free shipping at a $150 spending threshold.
 
-Reward customers based on the number of products they purchase, so the reward grows as the quantity increases.
+= 2. WooCommerce Customer Loyalty and Rewards =
 
-Example:
+GIFTiT Pro can be used as a WooCommerce rewards plugin to create gift-based loyalty programs without requiring a points system. Reward repeat customers, encourage future purchases, offer exclusive VIP gifts, and personalize rewards based on customer purchase history, order count, lifetime spending, and birthdays.
 
-* Buy 2 → Get 1 Free
-* Buy 4 → Get 2 Free
-* Buy 10 Items → Get 3 Gifts
+**First Purchase Gifts**
 
+Welcome new customers with a free product on their first eligible order.
 
-#### 🏷️ Category & Product-Based Gifts
+**Returning Customer and Loyalty Rewards**
 
-Create promotions around specific products, categories, tags, attributes, or variations.
+Reward previous customers using order history or purchase count, such as offering a special gift to customers who have completed three orders.
 
-Example:
+**VIP Customer Gifts**
 
-* Buy From Shoes → Get Free Socks
-* Buy Any Product With “Summer” Tag → Unlock a Gift
+Build promotions around customer spending or order value. For example, make a premium gift available to customers whose qualifying lifetime spending exceeds $1,000.
 
+**Previous Purchase-Based Gifts**
 
-#### 📈 Tiered & Progressive Rewards
+Use earlier purchases, quantities, or spending on selected products or categories to determine eligibility. A customer who previously purchased a laptop could qualify for a mouse on their next order.
 
-Give customers a stronger reason to reach the next purchase level by unlocking better or additional rewards at higher thresholds.
+**Customer Role-Based Gifts**
 
-Example:
+Create offers for specific groups by using WordPress user roles, such as wholesale buyers or registered members.
 
-* Spend $50 → Gift A
-* Spend $100 → Gift A + Gift B
-* Spend $200 → Unlock a Premium Gift
+= 3. Offer Free Gifts Based on When and How Customers Shop =
 
-[Read the Tiered Free Gifts guide](https://ithemelandco.com/blog/offer-free-gifts-based-on-tiered-quantity/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/)
+**Birthday Gifts**
 
+Use customer birthday conditions to make a gift available for qualifying customers around their saved birthday.
 
-#### 💸 Cheapest Item as a Free Gift
+**Holiday and Limited-Time Promotions**
 
-Turn the lowest-priced eligible product into the free reward instead of selecting one fixed gift product.
+Use scheduling conditions to launch weekend, Christmas, Black Friday, or seasonal gift campaigns. Basic scheduling is available in Free, while Pro combines scheduling with advanced eligibility controls.
 
-Example:
+**Coupon-Based Gifts**
 
-* Buy 3 Eligible Products → Get the Cheapest One Free
-* Buy 5 Products From Accessories → Get the Cheapest One Free
+Make a gift available when shoppers meet coupon-related conditions, such as applying a specific WooCommerce coupon.
 
-[Read the Cheapest Item guide](https://ithemelandco.com/blog/woocommerce-cheapest-cart-item-as-gift/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/)
+**Payment and Shipping-Based Gifts**
 
+Offer rewards based on the selected payment method or applicable shipping conditions, where supported by the configured rule.
 
-#### 🚚 Free Shipping as a Reward
+**Advanced Cart and Checkout Conditions**
 
-Use free shipping instead of a physical gift when customers meet the required purchase conditions.
+Combine cart value, products, quantities, categories, customer information, or other supported cart and checkout conditions to create targeted promotions.
 
-Example:
+= Gift Selection, Automation and Display =
 
-* Spend $150 → Unlock Free Shipping
-* Buy Selected Products → Get Free Shipping
+**Automatically Add Free Gifts to the Cart (Pro)**
 
+Automatically add eligible gift products when the customer meets the rule requirements.
 
-### 2️⃣ Offer Free Gifts Based on Who Your Customer Is
+[Learn how to automatically add gifts to WooCommerce orders](https://ithemelandco.com/blog/woo-automatically-add-free-gifts-to-orders/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy)
 
-Create more personal promotions based on customer value, loyalty, roles, and purchase history.
+**Let Customers Choose Their Gifts (Free and Pro)**
 
+Give eligible customers a choice of gift products instead of assigning the same reward to every shopper. For example, spend $100 and choose one of four available gifts using the Subtotal method.
 
-#### 👋 First Purchase Gift
+**Gift Layouts and Appearance**
 
-Welcome new customers with a free gift on their first order and turn a first purchase into a stronger brand experience.
+Free includes grid, carousel, and dropdown gift layouts. Pro offers additional presentation options, including popup and table layouts, configurable designs, and promotional controls.
 
-Example:
+**Gift Messages and Progress Indicators (Pro)**
 
-* First Order → Welcome Gift
-* New Customer → Free Sample
+Show shoppers how to qualify for a reward with promotional messages and progress indicators, such as how much more they need to spend to unlock a gift.
 
+**Variable Products and Variations (Pro)**
 
-#### 🔄 Returning Customer Rewards
+Configure advanced rules involving variable products and individual variations, offering rewards based on attributes such as size or color where supported.
 
-Give existing customers another reason to come back by rewarding them after a defined number of completed orders.
+**Gift Campaign Reporting**
 
-Example:
+Review basic reports in Free. Pro adds more advanced reporting to help you understand gift activity and promotion performance.
 
-* After 3 Orders → Unlock a Special Gift
+= GIFTiT Free vs Pro =
 
+**GIFTiT Free** is designed for straightforward gift promotions. Create Simple and Subtotal rules, let customers choose their gifts, schedule campaigns, display offers with basic layouts, and access limited reporting.
 
-#### ⭐ VIP Customer Gifts
+**GIFTiT Pro** adds BOGO, Buy X Get Y, automatic gifts, repeatable rewards, bulk and tiered methods, group gifts, cheapest-item rewards, free shipping, discounts, advanced product and customer targeting, more presentation options, and advanced reporting.
 
-Reward your highest-value customers with more valuable or exclusive gifts based on lifetime spend or average order value.
+Start with Free if you want to offer a selected gift or a gift based on cart subtotal. Upgrade when you need more advanced campaigns or automation.
 
-Example:
+[Compare GIFTiT Free and Pro](https://ithemelandco.com/plugins/free-gifts-for-woocommerce/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy#compare-section)
 
-* Lifetime Spend Over $1,000 → Premium Gift
-* Average Order Value Over $200 → VIP Reward
+= WooCommerce Compatibility =
 
+The plugin declares compatibility with WooCommerce High-Performance Order Storage (HPOS) and Cart and Checkout Blocks. Gift behavior can depend on your theme, WooCommerce version and other extensions; test your intended configuration before deploying it to a live store.
 
-#### 🧾 Previous Purchase-Based Gifts
+= External Services =
 
-Create rewards based on products or categories customers bought in earlier WooCommerce orders.
+**iThemeland Usage Tracking Service**
 
-Example:
+The plugin includes an optional usage tracking feature to help iThemeland understand plugin usage and improve compatibility and functionality. When enabled, data is sent to the iThemeland usage tracking endpoint (http://usage-tracking.ithemelandco.com/index.php).
 
-* Previously Bought a Laptop → Get a Wireless Mouse on the Next Order
-* Previously Bought a Camera → Unlock a Memory Card Gift
+The submitted information includes the site and network URLs, administrator email, a site identifier, plugin and WordPress/WooCommerce versions, server and PHP environment information, active plugins and theme, site and product counts, gift rule configuration, and plugin settings. This information is not fully anonymous.
 
+Tracking can be declined during onboarding and disabled in WordPress General Settings. When enabled, information can be sent after onboarding and approximately weekly.
 
-#### 📦 Purchased Quantity Gifts
+[Usage tracking information](https://ithemelandco.com/usage-tracking/) | [Privacy Policy](https://ithemelandco.com/privacy-policy/) | [Terms of Service](https://ithemelandco.com/term-of-use/)
 
-Reward customers who have repeatedly purchased a specific product or products from a selected category.
+== Installation ==
 
-Example:
+1. Make sure WooCommerce is installed and activated.
+2. From your WordPress dashboard, go to Plugins > Add New and search for Free Gifts for WooCommerce - GIFTiT. Alternatively, upload the plugin ZIP.
+3. Install and activate the plugin.
+4. Open GIFTiT and configure your first gift rule.
+5. Test the cart and checkout on a staging site before enabling the offer in your live store.
 
-* Bought 5 Notebooks Before → Get a Free Planner
-* Purchased 10 Coffee Packs → Unlock a Special Gift
-
-
-#### 💳 Purchased Value Gifts
-
-Use previous spending on selected products or categories as the trigger for a new reward.
-
-Example:
-
-* Spent $300 on Sports Products → Get a Free Bottle
-* Spent $500 on Beauty Products → Unlock a Premium Gift
-
-
-#### 👥 Customer Role-Based Rewards
-
-Create different gift experiences for customer groups such as wholesale buyers, subscribers, members, or other WordPress user roles.
-
-Example:
-
-* Wholesale Customer → Business Gift
-* Subscriber → Bonus Reward
-
-
-### 3️⃣ Offer Free Gifts Based on When & How Customers Shop
-
-Run time-sensitive, seasonal, checkout-based, and context-aware gift campaigns.
-
-
-#### 🎂 Customer Birthday Gifts
-
-Celebrate customers with a personalized gift on or around their saved birthday.
-
-Example:
-
-Customer Birthday → Free Gift
-
-
-#### 🎄 Holiday & Seasonal Gift Campaigns
-
-Create gift offers for periods when customers are already more likely to buy, from major holidays to store-specific events.
-
-Example:
-
-* Christmas → Free Gift With Purchase
-* Valentine’s Day → Special Reward
-
-
-#### ⏰ Limited-Time Promotions
-
-Create urgency by making gifts available only during a selected date range, day, or time period.
-
-Example:
-
-* Weekend Only → Free Gift
-* Until Midnight → Unlock Bonus Gift
-* Friday 6 PM–12 AM → Special Promotion
-
-
-#### 🎟️ Coupon-Based Gifts
-
-Connect a free gift to a specific WooCommerce coupon or campaign code.
-
-Example:
-
-* Apply SUMMER20 → Unlock a Free Gift
-
-
-#### 💳 Payment Method Rewards
-
-Offer gifts based on the payment method customers choose during checkout.
-
-Example:
-
-* Pay With PayPal → Get a Gift
-* Bank Transfer → Receive a Free Product
-
-
-#### 🚚 Shipping-Based Gifts
-
-Create rewards based on shipping destination, shipping class, or the shipping method selected by the customer.
-
-Example:
-
-* Shipping to Canada → Free Gift
-* Express Shipping → Bonus Reward
-
-
-#### 🛒 Cart & Checkout Condition Gifts
-
-Make the final reward depend on what is actually happening in the customer’s cart or checkout, and combine multiple conditions when needed.
-
-Example:
-
-* Cart Contains Electronics + Spend $300 → Unlock Gift
-* No Coupon Applied + Cart Over $100 → Free Gift
-* Buy Product X + Choose Express Shipping → Bonus Reward
-
-
-### ✨ More GIFTiT Pro Features
-
-GIFTiT Pro includes additional tools that give you more control over how free gift campaigns are delivered, displayed, and managed in your WooCommerce store.
-
-Here are some of the key GIFTiT Pro features that can help you create more flexible and engaging gift campaigns.
-
-
-#### ⚡ Automatically Add Free Gifts to the Cart
-
-[Automatically add free gifts to the cart](https://ithemelandco.com/blog/woo-automatically-add-free-gifts-to-orders/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/) as soon as the customer meets the rule requirements.
-
-Example:
-
-* Spend $100 → Product X is automatically added for free
-
-
-#### 🎁 Let Customers Choose Their Free Gift
-
-Show several eligible products and let customers choose the reward they prefer.
-
-Example:
-
-* Spend $100 → Choose 1 Free Gift From 4 Available Products
-
-
-#### 🏷️ Apply a Percentage Discount Instead of a Gift
-
-Use a percentage discount as the reward when a discount fits your promotion better than a physical product.
-
-Example:
-
-* Spend $200 → Get 10% Off
-* Purchase Selected Products → Receive 15% Off
-
-
-#### 📣 Show Customers How to Unlock Their Gift
-
-Display promotional messages and progress information so shoppers know what they need to do to qualify.
-
-Example:
-
-* Spend $25 More to Unlock Your Free Gift
-* Add One More Product to Receive a Free Gift
-
-
-#### 🖼️ Display Gift Products in Different Layouts
-
-Present selectable gifts using layouts that fit your store and campaign experience, including grid, carousel, data table, dropdown, and popup.
-
-Example:
-
-* A customer qualifies → Show eligible gifts in a carousel or popup and let them select one
-
-
-#### 🎨 Use Variable Products as Free Gifts
-
-Build campaigns with variable products and individual variations using attributes such as size, color, or style.
-
-Example:
-
-* Buy Selected Product → Choose a Free T-Shirt in an Eligible Size or Color
-
-
-#### 📊 Track Your Gift Campaigns
-
-Use GIFTiT Pro reporting to review gift rules, orders, customers, and the gift products selected in your campaigns.
-
-Example:
-
-* Compare which gift rules are used most often and which rewards customers select
-
-[Get GIFTiT Pro](https://ithemelandco.com/plugins/free-gifts-for-woocommerce/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/)
-
-== GIFTiT Free vs GIFTiT Pro ==
-
-Here is the simplest way to choose between the two versions.
-
-= 🆓 GIFTiT Free =
-
-Best for straightforward WooCommerce free gift promotions.
-
-Includes:
-
-* Simple Adjustment
-* Subtotal-based free gifts
-* Basic gift rules
-* Basic eligibility conditions
-* Free gift products
-* Simple gift-with-purchase campaigns
-
-If you need to offer a specific gift or unlock a free product after the cart reaches a required subtotal, GIFTiT Free is a good place to start.
-
-= 🚀 GIFTiT Pro =
-
-Best for stores that use promotions as a more important part of their WooCommerce marketing strategy.
-
-GIFTiT Pro adds:
-
-**🧩 Advanced Campaign Methods**
-
-* BOGO
-* Buy X Get X
-* Buy X Get Y
-* Advanced subtotal campaigns
-* Repeatable gift campaigns
-* Repeatable subtotal rewards
-* Tiered free gifts
-* Cheapest product as a free gift
-* Free shipping as a reward
-* Percentage discount instead of a gift
-
-**⚙️ Gift Experience & Automation**
-
-* Automatically add gifts to the cart
-* Let customers choose their free gift
-* Multiple gift-selection layouts
-* Promotional gift messages
-* Gift progress experiences
-
-**🎯 Advanced Conditions & Targeting**
-
-* Advanced cart conditions
-* Product and variation conditions
-* Category, tag, and attribute conditions
-* Customer targeting
-* User role conditions
-* Purchase-history targeting
-* Customer spending and order-history conditions
-* Customer birthday conditions
-* Payment method conditions
-* Coupon conditions
-* Date and time conditions
-
-**🛠️ Campaign Management**
-
-* Variable product support
-* Advanced campaign controls
-* Scheduling
-* Gift reporting
-
-Start with GIFTiT Free if you need a simple WooCommerce free gift plugin.
-
-Upgrade to GIFTiT Pro when you need advanced campaign methods, customer targeting, automation, multiple reward types, and greater control over the promotional experience.
-
-[Upgrade to GIFTiT Pro](https://ithemelandco.com/plugins/free-gifts-for-woocommerce/?utm_source=wp.org&utm_medium=web_links&utm_campaign=user-lite-buy/)
 == Frequently Asked Questions ==
 
-= What can I do with GIFTiT Free? =
+= Is GIFTiT a free gift plugin for WooCommerce? =
 
-GIFTiT Free is designed for straightforward WooCommerce free gift campaigns.
+Yes. GIFTiT Free includes Simple and Subtotal gift methods, gift product selection, scheduling conditions, and basic display layouts. Pro adds advanced gift methods and automation.
 
-The Free version includes **Simple Adjustment** and **Subtotal** gift methods, so you can offer a specific free product or unlock a gift when the customer's cart reaches a required subtotal.
+= How do I offer a free gift with purchase in WooCommerce? =
 
-For example:
+Install GIFTiT, create a Simple or Subtotal gift rule, select gift products and set the gift quantity. Save and enable the rule, then test the offer in the cart.
 
-**Spend $100 → Get a free gift**
+= Can I offer a free gift based on cart subtotal? =
 
-If you need BOGO, Buy X Get Y, repeatable or tiered campaigns, advanced targeting, automatic gifts, or additional reward types, those capabilities are available with GIFTiT Pro.
-
-= Can I offer a free gift when a customer spends a certain amount? =
-
-Yes. This is available in GIFTiT Free through the **Subtotal** method.
-
-For example, you can create a rule such as:
-
-**Spend $100 → Get a free gift**
-
-GIFTiT Pro adds more advanced subtotal options, including repeatable and tiered campaigns.
-
-= Can I create Buy One Get One Free or Buy X Get Y promotions? =
-
-Yes, with GIFTiT Pro.
-
-You can create promotions such as:
-
-**Buy 1 → Get 1 Free**
-
-**Buy 2 → Get 1 Free**
-
-**Buy Product A → Get Product B Free**
-
-Repeatable rules can also increase the reward as customers purchase more.
-
-= What advanced campaign methods are available in GIFTiT Pro? =
-
-GIFTiT Pro adds advanced promotion methods including:
-
-* BOGO / Buy X Get X
-* Buy X Get Y
-* Repeatable gift campaigns
-* Repeatable subtotal campaigns
-* Tiered free gifts
-* Cheapest product as a free gift
-* Free shipping as a reward
-* Percentage discount instead of a gift
-
-This allows you to use GIFTiT for more than a simple fixed free-product promotion.
-
-= Can GIFTiT automatically add a free gift to the cart? =
-
-Yes, with GIFTiT Pro.
-
-When a customer qualifies for a promotion, an eligible gift can be automatically added to the WooCommerce cart.
-
-You can also configure campaigns where customers choose their preferred gift from several available products.
+Yes. Use the Subtotal method in GIFTiT Free and set the qualifying subtotal and comparison operator. For example, reward eligible orders with a gift when the subtotal is $100 or more.
 
 = Can customers choose their own free gift? =
 
-Yes, with GIFTiT Pro.
+Yes. GIFTiT Free lets eligible shoppers select gift products from the options configured in the rule. Pro also offers additional ways to display and automate gifts.
 
-Instead of giving every eligible customer the same product, you can display several gift options and let the customer choose the one they prefer.
+= Can I automatically add a free gift to the WooCommerce cart? =
 
-For example:
+Yes, in GIFTiT Pro. Free uses customer gift selection instead of automatic gift addition.
 
-**Spend $100 → Choose 1 gift from 4 available products**
+= Can I create Buy One Get One Free or Buy 2 Get 1 Free offers? =
 
-= Can I offer something other than a free product? =
+Yes, with GIFTiT Pro. Use Buy X Get X for same-product promotions or Buy X Get Y for different-product gifts. Repeatable methods are also available in Pro.
 
-Yes. GIFTiT Pro supports different types of rewards.
+= Can I give a free product when a customer buys from a specific category? =
 
-Depending on your campaign, you can offer:
+Yes. GIFTiT Pro supports category-based gift rules and other product targeting conditions.
 
-* A free product
-* The cheapest eligible product for free
-* Free shipping
-* A percentage discount
+= Can I offer gifts based on the number of products purchased? =
 
-This lets you choose the reward that best fits each promotion.
+Yes. GIFTiT Pro includes quantity-based, bulk, and tiered gift methods for more advanced promotions.
 
-= What conditions can I use with GIFTiT Pro? =
+= Can I offer a free gift without a coupon code? =
 
-GIFTiT Pro provides advanced conditions based on cart data, products, customers, purchase history, dates, and checkout information.
+Yes. Free Simple and Subtotal campaigns can run without a coupon code. Pro adds coupon-related eligibility conditions.
 
-You can create conditions using information such as:
+= Can I offer scheduled free gifts? =
 
-* Cart subtotal, total, quantity, weight, or item count
-* Products, variations, categories, tags, and attributes
-* Coupons
-* Customer and user role
-* Previous purchases and order history
-* Customer spending and order count
-* Customer birthday: Unlock birthday gifts based on the customer’s saved birthday information.
-* Payment method
-* Date and time
+Yes. Free supports date, time, date-and-time, and day-of-week conditions, which are useful for seasonal promotions.
 
-For example, you could offer a birthday gift, reward returning customers, or make a promotion available only for a selected payment method.
+= Does GIFTiT support WooCommerce Cart and Checkout Blocks and HPOS? =
 
-= Can I create tiered or repeatable free gift promotions? =
-
-Yes, with GIFTiT Pro.
-
-Repeatable campaigns can increase the number of rewards as customers buy or spend more:
-
-**Spend $100 → Get 1 gift**\
-**Spend $200 → Get 2 gifts**\
-**Spend $300 → Get 3 gifts**
-
-Tiered campaigns can unlock different rewards at different thresholds:
-
-**Spend $100 → Gift A**\
-**Spend $200 → Gift B**\
-**Spend $300 → Gift C**
-
-= Does GIFTiT support variable products? =
-
-GIFTiT Pro supports WooCommerce variable products and individual variations, allowing you to build gift campaigns around attributes such as size, color, or style.
-
-= Can I schedule a free gift campaign? =
-
-Yes.
-
-GIFTiT supports date and time conditions, allowing you to prepare campaigns for specific dates, days, or promotional periods.
-
-This is useful for campaigns such as Black Friday, Christmas, weekends, product launches, or other limited-time offers.
+The plugin declares support for Cart and Checkout Blocks and HPOS. Check the tested versions and verify your store's gift rule and layout behavior before going live.
 
 = What is the difference between GIFTiT Free and Pro? =
 
-**GIFTiT Free** is intended for straightforward free gift campaigns and includes the Simple Adjustment and Subtotal methods.
+Free provides Simple and Subtotal gift methods, customer gift selection and basic campaign controls. Pro adds BOGO, Buy X Get Y, quantity-based, repeatable and tiered gifts, automatic gift addition, advanced conditions and additional promotional capabilities.
 
-**GIFTiT Pro** adds advanced campaign methods and controls such as BOGO, Buy X Get Y, repeatable and tiered rewards, cheapest-product gifts, free shipping, percentage discounts, advanced conditions, automatic gifts, customer gift selection, targeting, reporting, and additional campaign controls.
+= Does GIFTiT support variable products and product variations? =
 
-If you only need a simple free gift or cart-subtotal promotion, start with GIFTiT Free.
+GIFTiT Pro supports advanced rules involving variable products and individual variations. Configure the eligible variations or qualifying attributes to match your promotion.
 
-If promotions are an important part of your WooCommerce marketing strategy, GIFTiT Pro provides considerably more flexibility.
+= Can I create tiered or repeatable free gift promotions? =
+
+Yes, with GIFTiT Pro. Tiered Quantity can unlock different rewards at different qualifying quantities. Subtotal Repeat can offer additional gifts for each qualifying spending increment, for example one gift per $100.
+
+= What conditions can I use with GIFTiT Pro? =
+
+Pro supports advanced conditions based on the cart, products, variations, categories, attributes, tags, coupons, customer roles, order history, purchase quantities and values, birthdays, scheduling, and supported shipping and payment information.
+
+= Can I offer something other than a free product? =
+
+Yes. Pro supports rewards such as the cheapest eligible product, free shipping, and percentage discounts where available for the selected method.
+
+= Can I use GIFTiT as a WordPress loyalty program plugin? =
+
+Yes. GIFTiT Pro helps WooCommerce stores create gift-based loyalty programs and reward customers based on previous purchases, order count, lifetime spending, customer roles, and birthdays. Unlike a traditional points-based WordPress loyalty plugin, GIFTiT focuses on product gifts and promotional rewards rather than collecting and redeeming loyalty points.
+
+= Where can I find help? =
+
+See the [documentation](https://ithemelandco.com/docs/free-gifts-for-woocommerce/) or ask a question in the [WordPress.org support forum](https://wordpress.org/support/plugin/ithemeland-free-gifts-for-woo/).
+
+== Screenshots ==
+
+1. Simple Method
+
+2. Buy x Get X Method
+
+3. Buy x Get X Repeat Method
+
+4. Buy x Get y Method
+
+5. Buy x Get y Repeat Method
+
+6. Subtotal Method
+
+7. Subtotal Repeat Method
+
+8. Setting
+
+9. Report
+
+10. free gifts for woocommerce grid layout
+
+11. free gifts for woocommerce carousel layout
+
+12. free gifts for woocommerce datatable layout
 
 == Changelog ==
-4.6
-* Security: Fixed an unauthenticated arbitrary shortcode execution vulnerability in the gift popup AJAX handler.
-* Security: Restricted gift layouts to supported values and improved shortcode attribute validation and escaping.
-Credits: Thanks to Nguyen Quang Tan and Patchstack for responsibly reporting this vulnerability.
-= 4.5 =
-* Fixed: Duplicate gift additions caused by repeated clicks, overlapping requests, or slow AJAX responses.
-* Fixed: Gift quantity limits when adding gifts, including requests exceeding the remaining allowance.
-* Fixed: Outdated gift eligibility and quantities after cart changes.
-* Fixed: Cart totals synchronization after gifts are removed or their quantities are adjusted.
-* Fixed: Valid free gifts being rejected as non-purchasable in WooCommerce Cart and Checkout Blocks.
-* Fixed: Gift rule state being overwritten during shipping calculations.
-* Fixed: Incorrect gift quantities reported in AJAX responses.
-* Fixed: Unwanted WooCommerce notices remaining after failed AJAX gift additions.
-* Improved: Gift quantity input validation and AJAX security token verification.
 
-== External Services ==
-This plugin uses the following external services:
-**iThemeland Usage Tracking Service**
-	- **Purpose:** To improve plugin quality, compatibility, and user experience by collecting anonymous, non-personal data about your site configuration . https://ithemelandco.com/usage-tracking/
-	- **When Data is Sent:** Only when the user explicitly enables this feature, and once per week thereafter.
-	- **Data Handling:** All data is anonymized and contains no personally identifiable information (PII).   
-	- **Privacy Policy:** [https://ithemelandco.com/privacy-policy/](https://ithemelandco.com/privacy-policy/)
-	- **Terms of Service:** [https://ithemelandco.com/term-of-use/](https://ithemelandco.com/term-of-use/)
+= 4.7 =
+* Updated the plugin display name, short description and WordPress.org documentation.
+* Compatibility: Multiple manually placed gift blocks remain visible; only automatic placement is skipped when a manual gift block or shortcode exists.
+* Compatibility: The None display position continues to hide gifts on its page, including manually placed gift blocks, shortcodes and AJAX refreshes.
+* Fixed: Manually placed gift blocks and shortcodes now take priority over automatic placement on WooCommerce Cart and Checkout block pages.
+* Added: Cart and Checkout settings indicate when gift placement is managed in the page editor.
+* Fixed: Separated the Classic Add Gift Button heading from color controls and aligned Pro badges in Templates.
+* Security: Updated DataTables to 3.1.8 to address CVE-2020-28458.
+* Updated: Refreshed report export dependencies for CSV, Excel, PDF and print compatibility.
+* Compatibility: Retained existing gift-table and report styling.
+* Fixed: Gift buttons could split into duplicate links when shortcode output was automatically formatted.
+* Fixed: Gift blocks and manual shortcodes now refresh after gift selection and cart changes in the WooCommerce Cart block.
+
+For the complete release history, see the [GIFTiT Free changelog and release notes](https://ithemelandco.com/docs/free-gifts-for-woocommerce/giftit-free-changelog-release-notes/).

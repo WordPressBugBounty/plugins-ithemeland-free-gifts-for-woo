@@ -110,6 +110,19 @@ div[data-type="conditions"] .wgb-form-group {
     margin: 0;
 }
 
+.wgb-rule-products-group-items .wgb-form-group {
+    margin-bottom: 0;
+}
+
+.wgb-rule-products-group-items .wgb-rule-products-group-item {
+    margin-bottom: 10px;
+}
+
+.wgb-rule-products-group-items .wgb-form-group input,
+.wgb-rule-products-group-items .wgb-form-group select,
+.wgb-rule-products-group-items .wgb-form-group .select2-container .select2-selection--single,
+.wgb-rule-products-group-items .select2-container--default .select2-selection--single .select2-selection__rendered,
+.wgb-rule-products-group-items .select2-container--default .select2-selection--single .select2-selection__arrow,
 div[data-type="conditions"] .wgb-form-group input,
 div[data-type="conditions"] .wgb-form-group select,
 div[data-type="conditions"] .wgb-form-group .select2-container .select2-selection--single,
@@ -152,7 +165,6 @@ div[data-type="conditions"] ul.select2-selection__rendered input {
     margin-left: 5px;
     color: #6e6e6e;
     font-style: italic;
-    vertical-align: top;
 }
 
 .wgb-form-group .wgb-description-under-value {
@@ -252,16 +264,19 @@ div[data-type="conditions"] ul.select2-selection__rendered input {
 }
 
 .wgb-product-buy-items,
+.wgb-rule-products-group-items,
 .wgb-condition-items {
     min-height: 50px;
     margin-top: 10px;
 }
 
+.wgb-rule-products-group-items .wgb-rule-item-condition-sortable-btn:hover i,
 .wgb-condition-items .wgb-rule-item-condition-sortable-btn:hover i,
 .wgb-product-buy-items .wgb-rule-item-product-buy-sortable-btn:hover i {
     color: #3e3e3e;
 }
 
+.wgb-rule-products-group-items .wgb-get-products-group-item-delete:hover i,
 .wgb-product-buy-items .wgb-product-item-delete:hover i,
 .wgb-condition-items .wgb-condition-delete:hover i {
     color: red;
@@ -282,6 +297,19 @@ div[data-type="conditions"] ul.select2-selection__rendered input {
     float: left;
 }
 
+#wgb-settings .wgb-select2-container .select2-selection {
+    border-color: #8c8f94 !important;
+}
+
+.select2-results__option {
+    font-size: 13px !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+    padding: 0 5px 5px 5px !important;
+}
+
+#wgb-settings .wgb-select2-container,
 #wgb-settings input[type=text],
 #wgb-settings input[type=number],
 #wgb-settings select {
@@ -519,29 +547,92 @@ div[data-type="conditions"] ul.select2-selection__rendered input {
     left: 32px;
 }
 
-.wgb-rule-mode option[value="discount"],
-.wgb-rule-method option[value="subtotal_repeat"],
-.wgb-rule-method option[value="bulk_quantity"],
-.wgb-rule-method option[value="bulk_pricing"],
-.wgb-rule-method option[value="buy_x_get_x"],
-.wgb-rule-method option[value="buy_x_get_x_repeat"],
-.wgb-rule-method option[value="buy_x_get_y"],
-.wgb-rule-method option[value="buy_x_get_y_repeat"],
-.wgb-rule-method option[value="cheapest_item_in_cart"],
-.wgb-rule-method option[value="tiered_quantity"],
-.wgb-rule-method option[value="get_group_of_products"],
-.wgb-rule-method option[value="free_shipping"] {
-    color: red !important;
+.select2-container {
+    z-index: 99 !important;
 }
 
-#wgb-settings .wgb-select2-container .select2-selection {
-    border-color: #8c8f94 !important;
+
+/* Per-rule Promotion template assignment. Keep this control independent from
+ * the legacy floated column helpers so its label, select and action stay
+ * aligned at every admin width. */
+
+.wgb-rule-promotion-template {
+    display: block;
+    clear: both;
+    width: min(100%, 760px);
+    padding-top: 18px;
 }
 
-#wgb-settings .wgb-select2-container,
-#wgb-settings input[type=text],
-#wgb-settings input[type=number],
-#wgb-settings select {
-    width: 35%;
-    float: left;
+.wgb-rule-promotion-template>label {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0 0 7px;
+    font-weight: 600;
 }
+
+.wgb-rule-promotion-template-control {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) auto;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.wgb-form-group .wgb-rule-promotion-template-control select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+}
+
+.wgb-rule-promotion-template-manage {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    margin: 0 !important;
+    padding: 0 15px !important;
+    white-space: nowrap;
+    line-height: 34px !important;
+}
+
+.wgb-rule-promotion-template .wgb-description {
+    float: none;
+    clear: both;
+    margin: 7px 0 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 782px) {
+    .wgb-rule-promotion-template-control {
+        grid-template-columns: 1fr;
+    }
+    .wgb-rule-promotion-template-manage {
+        width: max-content;
+    }
+}
+/* Promotion editor layout follows the existing rule controls. */
+#wgb-rules .wgb-promotion-heading{display:flex;align-items:center;gap:20px;clear:both;margin-bottom:10px}
+#wgb-rules .wgb-promotion-heading h3{margin:0;float:none}
+#wgb-rules .wgb-promotion-heading .wgb-toggleWrapper{margin:0!important;flex-shrink:0}
+#wgb-rules .wgb-promotion-settings{margin-left:auto;float:none;white-space:nowrap}
+#wgb-rules .wgb-promotion-settings:disabled{opacity:.45;cursor:default}
+#wgb-rules .wgb-promotion-fields{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;margin:0}
+#wgb-rules .wgb-promotion-fields>div{width:100%;min-width:0;margin:0;padding:0!important;float:none}
+#wgb-rules .wgb-promotion-fields input,#wgb-rules .wgb-promotion-fields textarea{width:100%}
+#wgb-rules .wgb-promotion-fields p{margin:6px 0 0;line-height:1.6!important}
+#wgb-rules .wgb-promotion-message,#wgb-rules .wgb-rule-promotion-template{grid-column:1/-1}
+#wgb-rules .wgb-promotion-fields>.wgb-rule-promotion-template{padding-top:18px!important;border-top:1px solid #ddd}
+@media(max-width:700px){#wgb-rules .wgb-promotion-fields{grid-template-columns:minmax(0,1fr)}#wgb-rules .wgb-promotion-heading{flex-wrap:wrap}#wgb-rules .wgb-promotion-settings{margin-left:auto}}
+
+/* Promotion grid fields must not inherit legacy percentage column widths. */
+#wgb-rules .wgb-promotion-settings:disabled{display:none!important}
+#wgb-rules .wgb-promotion-fields>div{width:100%!important;box-sizing:border-box}
+#wgb-rules .wgb-promotion-fields label{float:none;display:block;min-height:0;margin-bottom:8px}
+#wgb-rules .wgb-promotion-threshold>div{align-items:center;gap:8px;margin-bottom:8px}
+#wgb-rules .wgb-promotion-threshold>div>label{width:auto;margin:0;white-space:nowrap}
+#wgb-rules .wgb-promotion-fields input,#wgb-rules .wgb-promotion-fields textarea{float:none;box-sizing:border-box}
+
+/* Separate promotion controls from the preceding rule section. */
+#wgb-rules .wgb-rule-item .wgb-col-12[data-type="promotion"]{margin-top:10px}

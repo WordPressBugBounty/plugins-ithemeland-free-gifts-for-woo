@@ -82,8 +82,11 @@ class CheckRuleCondition
         ];
     }
 
-    public function pw_get_gift_for_cart_checkout()
+    public function pw_get_gift_for_cart_checkout($force_refresh = false)
     {
+        if ($force_refresh) {
+            self::$request_evaluation_cache = [];
+        }
         // Each evaluation describes the current cart, not an accumulation of
         // earlier tiers evaluated during this request.
         $this->initializeProperties([]);
@@ -96,7 +99,7 @@ class CheckRuleCondition
         if (!is_array($rules)) return false;
 
         $fingerprint = $this->build_evaluation_fingerprint($rules);
-        $memoization_enabled = (bool) apply_filters('itfreegift_enable_rule_evaluation_memoization', true, $fingerprint, $rules);
+        $memoization_enabled = !$force_refresh && (bool) apply_filters('itfreegift_enable_rule_evaluation_memoization', true, $fingerprint, $rules);
         if ($memoization_enabled && array_key_exists($fingerprint, self::$request_evaluation_cache)) {
             return $this->restore_evaluation_snapshot(self::$request_evaluation_cache[$fingerprint]);
         }
@@ -535,18 +538,33 @@ class CheckRuleCondition
 
     public function date_time($condition, $rule_values)
     {
+        if (in_array($condition['type'], ['date', 'time', 'date_time'], true)) {
+            $input = $condition['value'] ?? null;
+            if ($input === null || (is_string($input) && trim($input) === '')) {
+                // An omitted boundary is unrestricted; a specific date/time
+                // must be supplied before it can match.
+                return in_array($condition['method_option'] ?? '', ['from', 'to'], true);
+            }
+            try {
+                $condition_value = itfreegift_get_datetime_object($input, false);
+                if (date_parse((string) $input)['warning_count'] > 0) {
+                    return false;
+                }
+            } catch (\Exception $e) {
+                // An invalid configured date must not stop normal shopping
+                // or accidentally make the rule eligible.
+                return false;
+            }
+        }
+
         switch ($condition['type']) {
             case 'date':
                 $value           = itfreegift_it_date_time();
-                $condition_value = $condition['value'];
-                $condition_value = itfreegift_get_datetime_object($condition_value, false);
                 $condition_value->setTime(0, 0, 0);
                 break;
             case 'time':
             case 'date_time':
                 $value           = itfreegift_date_time_time();
-                $condition_value = $condition['value'];
-                $condition_value = itfreegift_get_datetime_object($condition_value, false);
                 break;
             case 'days_of_week':
                 $value           = itfreegift_date_time_weekend();

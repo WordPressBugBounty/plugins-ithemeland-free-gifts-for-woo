@@ -54,7 +54,7 @@
 
 /**************** End Fonts *******************/
 
-#wgb-main {
+body #wgb-main {
     font: 10pt "Open sans", Calibri, Tahoma;
 }
 
@@ -138,9 +138,9 @@ button {
 #wgb-main input[type="number"],
 #wgb-main select {
     height: 30px;
-    border-radius: 4px !important;
-    -webkit-border-radius: 4px !important;
-    -moz-border-radius: 4px !important;
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
     box-sizing: border-box;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -439,7 +439,8 @@ a {
     color: #603ecd !important;
 }
 
-.wgb-button-white-green:focus {
+.wgb-button-white-green:focus,
+.wgb-button-white-green:hover {
     color: #419c39 !important;
 }
 
@@ -618,6 +619,10 @@ a {
     font-size: 10pt;
 }
 
+.wgb-tab-content-item[data-content="settings"] .wgb-alert {
+    margin-bottom: 10px;
+}
+
 .wgb-alert-default {
     background: #f2f2f2;
 }
@@ -761,6 +766,7 @@ a {
     display: block;
     font-size: 15px;
     font-weight: bold;
+    line-height: 30px;
 }
 
 .wgb-plugin-name img {
@@ -1086,7 +1092,7 @@ a {
 
 .wgb-menu-list .wgb-sub-menu {
     position: absolute;
-    top: 40px;
+    top: 32px;
     width: 250px;
     left: 0;
     border-top: 1px transparent solid;
@@ -1248,16 +1254,36 @@ a {
     margin: 20px 0 15px;
 }
 
-.wgb-alert a {
-    float: right;
-    color: #fff;
-    background: #46ad16;
-    padding: 1px 12px;
-    border-radius: 4px;
-    -moz-border-radius: 4px;
-    -webkit-border-radius: 4px;
+.wgb-rule-header-details,
+.wgb-offer-rule-header-details {
+    float: left;
 }
 
+.wgb-settings-display-add-gift-color-container {
+    float: left;
+    margin-right: 15px;
+}
+
+.wgb-settings-display-add-gift-color-container span {
+    font-weight: 600;
+}
+
+.sweet-overlay {
+    z-index: 9999999;
+}
+
+.sweet-alert {
+    z-index: 999999999;
+}
+
+.select2-container {
+    z-index: 99 !important;
+}
+
+.select2-container .select2-selection--multiple .select2-selection__rendered {
+    display: inline-block !important;
+}
+/* Original Free header upgrade buttons. */
 .wgb-upgrade a,
 .wgb-youtube-button a {
     padding: 3px 10px;
@@ -1279,32 +1305,13 @@ a {
     background: #FF0000 !important;
 }
 
-.wgb-setting-page-title-pro {
-    display: inline-block;
-    font-size: 10px;
-    background-color: #c02d2d;
-    color: #fff;
-    padding: 0px 5px;
-    line-height: 20px;
-    border-radius: 3px;
-    -moz-border-radius: 3px;
-    -webkit-border-radius: 3px;
-}
 
-.wgb-rule-header-details,
-.wgb-offer-rule-header-details {
-    float: left;
-}
-
-.select2-container .select2-selection--multiple .select2-selection__rendered {
-    display: inline-block !important;
-}
-
-.wgb-settings-display-add-gift-color-container {
-    float: left;
-    margin-right: 15px;
-}
-
-.wgb-settings-display-add-gift-color-container span {
-    font-weight: 600;
-}
+/* Saved gift blocks own placement on WooCommerce block pages. */
+#wgb-body .wgb-manual-gift-notice{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;margin:10px 0 14px;border:1px solid #c5d9ed;border-inline-start:3px solid #2271b1;border-radius:5px;background:#f0f6fc;color:#2c3338;box-sizing:border-box}
+#wgb-body .wgb-manual-gift-notice>.dashicons{flex:0 0 18px;width:18px;height:20px;font-size:18px;line-height:20px;color:#2271b1}
+#wgb-body .wgb-manual-gift-notice-content{flex:1;min-width:0}
+#wgb-body .wgb-manual-gift-notice-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 16px}
+#wgb-body .wgb-manual-gift-notice strong{display:block;font-size:13px;line-height:1.45}
+#wgb-body .wgb-manual-gift-notice p{margin:4px 0 0;font-size:12px;line-height:1.55}
+#wgb-body .wgb-manual-gift-notice a{flex-shrink:0;white-space:nowrap;font-size:12px;line-height:1.45;font-weight:600;color:#2271b1}
+#wgb-body .wgb-manual-gift-notice a:hover{color:#135e96}

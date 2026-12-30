@@ -1,0 +1,32 @@
+<?php
+defined('ABSPATH') || exit;
+$wgb_preset = $wgb_selected_preset;
+$wgb_gift_settings = $wgb_preset['settings'];
+$wgb_show_preview_price = (($itfreegift_settings['display_price'] ?? 'no') === 'yes');
+$itfreegift_settings = array_merge($wgb_gift_settings, ['layout'=>$wgb_preset['layout']]);
+?>
+<div class="wgb-preset-workspace">
+<?php include (WGBL_VIEWS_DIR . 'admin/') . 'appearance/preset-sidebar.php'; ?>
+<?php ob_start(); ?><form id="wgb-template-editor-gift" class="wgb-preset-editor wgbl-classic-template" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" data-preset-type="gift">
+<?php wp_nonce_field('wgbl_classic_template'); ?><input type="hidden" name="action" value="wgb_save_classic_template"><input type="hidden" name="context" value="<?php echo esc_attr($context); ?>">
+<p class="wgbl-pro-preview-label"><?php echo self::badge(); ?> Try Pro designs in the live preview. Only existing Free display settings can be saved.</p><header class="wgb-preset-editor__header"><div><h2><?php esc_html_e('Gift Template', 'ithemeland-free-gifts-for-woo'); ?></h2><p><?php esc_html_e('One reusable design for Cart, Checkout, Shortcodes, and Gutenberg blocks.', 'ithemeland-free-gifts-for-woo'); ?></p></div></header>
+<?php $wgb_meta_type='gift'; include (WGBL_VIEWS_DIR . 'admin/') . 'appearance/template-meta.php'; ?>
+
+<input type="hidden" id="wgb-settings-layout" name="settings[<?php echo esc_attr($wgbl_prefix); ?>layout]" value="<?php echo esc_attr($wgb_preset['layout']); ?>">
+<?php $wgb_layout_context='shortcode'; ob_start(); include (WGBL_VIEWS_DIR . 'admin/') . 'settings/partials/cart-layout-themes.php'; echo self::locked_themes(ob_get_clean()); ?>
+<section class="wgb-preset-card wgb-gift-legacy-display-settings <?php echo \ITFreeGift\classes\admin\catalog\Gift_Layout_Registry::is_customizable($wgb_preset['layout']) ? 'is-hidden' : ''; ?>"><h3><?php esc_html_e('Display Settings', 'ithemeland-free-gifts-for-woo'); ?></h3><div class="wgb-preset-fields">
+<label><span><?php esc_html_e('Products Per Page', 'ithemeland-free-gifts-for-woo'); ?></span><input type="number" min="1" name="settings[<?php echo esc_attr($wgbl_prefix); ?>number_per_page]" value="<?php echo esc_attr($wgb_gift_settings['number_per_page']); ?>"></label>
+<?php $column_fields=['desktop_columns'=>['Desktop Columns','wgb-col-md-'],'tablet_columns'=>['Tablet Columns','wgb-col-sm-'],'mobile_columns'=>['Mobile Columns','wgb-col-']]; foreach ($column_fields as $key=>$definition) : ?><label><span><?php esc_html_e($definition[0], 'ithemeland-free-gifts-for-woo'); ?></span><select name="settings[<?php echo esc_attr($wgbl_prefix . $key); ?>]"><?php foreach ([2,3,4,6,12] as $col) : ?><option value="<?php echo esc_attr($definition[1].$col); ?>" <?php selected($wgb_gift_settings[$key],$definition[1].$col); ?>><?php echo esc_html(12/$col); ?></option><?php endforeach; ?></select></label><?php endforeach; ?>
+<?php foreach (['enabled-qty'=>__('Enable Quantity','ithemeland-free-gifts-for-woo'),'show_stock_quantity'=>__('Show Stock Quantity','ithemeland-free-gifts-for-woo')] as $key=>$label) : ?><div class="wgb-checkbox-row"><label class="wgb-preset-check"><input type="hidden"  <?php echo $context === 'checkout' && $key === 'enabled-qty' ? 'form="wgbl-pro-preview-sandbox" data-preview-name' : 'name'; ?>="settings[<?php echo esc_attr($wgbl_prefix . $key); ?>]" value="false"><input type="checkbox"  <?php echo $context === 'checkout' && $key === 'enabled-qty' ? 'form="wgbl-pro-preview-sandbox" data-preview-name' : 'name'; ?>="settings[<?php echo esc_attr($wgbl_prefix . $key); ?>]" value="true" <?php checked($wgb_gift_settings[$key],'true'); ?>><span><?php echo esc_html($label); ?> <?php if ($context === 'checkout' && $key === 'enabled-qty') echo self::badge(); ?></span></label></div><?php endforeach; ?>
+</div>
+<div class="wgbl-classic-button-colors">
+<h4 class="wgbl-classic-button-colors__heading"><?php esc_html_e('Classic Add Gift Button','ithemeland-free-gifts-for-woo'); ?> <?php echo self::badge(); ?></h4>
+<div class="wgbl-classic-button-colors__fields">
+<?php foreach (['text_color'=>__('Text','ithemeland-free-gifts-for-woo'),'text_color_hover'=>__('Text Hover','ithemeland-free-gifts-for-woo'),'background'=>__('Background','ithemeland-free-gifts-for-woo'),'background_hover'=>__('Background Hover','ithemeland-free-gifts-for-woo'),'border_color'=>__('Border','ithemeland-free-gifts-for-woo'),'border_color_hover'=>__('Border Hover','ithemeland-free-gifts-for-woo')] as $key=>$label) : ?><label><span><?php echo esc_html($label); ?></span><input type="color" form="wgbl-pro-preview-sandbox" data-preview-name="preset[settings][button_colors][<?php echo esc_attr($key); ?>]" value="<?php echo esc_attr($wgb_gift_settings['button_colors'][$key]); ?>"></label><?php endforeach; ?>
+
+</div>
+</div>
+<div class="wgb-carousel-fields" <?php echo $wgb_preset['layout'] !== 'carousel' ? 'hidden' : ''; ?>><h4><?php esc_html_e('Carousel Settings','ithemeland-free-gifts-for-woo'); ?></h4><div class="wgb-preset-fields"><?php foreach (['mobile'=>[__('Mobile Items','ithemeland-free-gifts-for-woo'),1,6],'tablet'=>[__('Tablet Items','ithemeland-free-gifts-for-woo'),1,8],'desktop'=>[__('Desktop Items','ithemeland-free-gifts-for-woo'),1,12],'speed'=>[__('Speed (ms)','ithemeland-free-gifts-for-woo'),100,60000]] as $key=>$field) : ?><label><span><?php echo esc_html($field[0]); ?></span><input type="number" min="<?php echo esc_attr($field[1]); ?>" name="settings[<?php echo esc_attr($wgbl_prefix); ?>carousel][<?php echo esc_attr($key); ?>]" value="<?php echo esc_attr($wgb_gift_settings['carousel'][$key]); ?>"></label><?php endforeach; ?><?php foreach (['loop'=>__('Loop','ithemeland-free-gifts-for-woo'),'dots'=>__('Dots','ithemeland-free-gifts-for-woo'),'nav'=>__('Navigation','ithemeland-free-gifts-for-woo'),'rtl'=>__('RTL','ithemeland-free-gifts-for-woo')] as $key=>$label) : ?><div class="wgb-checkbox-row"><label class="wgb-preset-check"><input type="hidden" name="settings[<?php echo esc_attr($wgbl_prefix); ?>carousel][<?php echo esc_attr($key); ?>]" value="false"><input type="checkbox" name="settings[<?php echo esc_attr($wgbl_prefix); ?>carousel][<?php echo esc_attr($key); ?>]" value="true" <?php checked($wgb_gift_settings['carousel'][$key],'true'); ?>><span><?php echo esc_html($label); ?></span></label></div><?php endforeach; ?></div></div></section>
+</form>
+
+<?php $wgbl_editor_html = ob_get_clean(); echo $wgbl_classic_editable ? $wgbl_editor_html : self::locked($wgbl_editor_html); ?></div>

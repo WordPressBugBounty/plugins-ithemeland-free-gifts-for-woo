@@ -1,0 +1,9 @@
+/* Scope DataTables 3 structural adjustments to GIFTiT tables only. */
+.wgbl-datatable .dt-column-header,.wgbl-datatable .dt-column-footer{display:contents}
+.wgbl-datatable .dt-column-order{display:none}
+.wgbl-datatable .dataTables_paginate nav{display:inline}
+.wgbl-datatable .dataTables_paginate .paginate_button{cursor:pointer}
+.wgbl-datatable .dataTables_paginate .paginate_button.disabled{cursor:default}
+.wgbl-datatable .dt-button-collection-title:empty{display:none}
+
+.wgbl-datatable .dt-button-down-arrow{display:none}

@@ -7,6 +7,9 @@ jQuery(document).ready(function ($) {
     });
 
     $(document).on("click", ".wgb-offer-rule-header", function (e) {
+        if ($(e.target).closest("input, select, option, textarea, button, a, label").length) {
+            return;
+        }
         let item = $(this).closest(".wgb-offer-rule-item");
         item.find(".wgb-offer-rule-body").slideToggle(250);
         $(".wgb-offer-rule-item").each(function () {

@@ -8,11 +8,11 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
     </div>
     <div id="wgb-header">
         <div class="wgb-plugin-title">
-            <span class="wgb-plugin-name"><img src="<?php echo esc_url(WGBL_IMAGES_URL . 'giftit-icon-wh.svg'); ?>" width="24" alt=""><?php echo (!empty($this->page_title)) ? esc_html($this->page_title) : ''; ?></span>
+            <span class="wgb-plugin-name"><img src="<?php echo esc_url(WGBL_IMAGES_URL . 'giftit-icon-wh.svg'); ?>" width="24" alt=""><?php echo (isset($this) && !empty($this->page_title)) ? esc_html($this->page_title) : esc_html(WGBL_LABEL); ?></span>
         </div>
         <ul class="wgb-header-left">
             <li title="Help">
-                <a href="<?php echo (!empty($this->doc_link)) ? esc_url($this->doc_link) : '#'; ?>">
+                <a href="<?php echo (isset($this) && !empty($this->doc_link)) ? esc_url($this->doc_link) : '#'; ?>">
                     <i class="dashicons dashicons-book"></i>
                 </a>
             </li>

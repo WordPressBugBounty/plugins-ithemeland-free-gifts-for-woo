@@ -7,9 +7,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
     <div class="wgb-tabs wgb-tabs-main">
         <div class="wgb-tabs-navigation">
             <nav class="wgb-tabs-navbar">
-                <ul class="wgb-tabs-list" data-content-id="wgb-main-tabs-contents">
-                    <?php include WGBL_VIEWS_DIR . 'layout/tabs_title.php' ?>
-                </ul>
+                <?php include WGBL_VIEWS_DIR . 'layout/main-navigation.php'; ?>
             </nav>
         </div>
         <div class="wgb-tabs-contents" id="wgb-main-tabs-contents">
@@ -77,7 +75,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
                                 </div>
                             </div>
                             <div class="wgb-col-12">
-                                <button type="submit" class="wgb-button wgb-button-blue wgb-float-left wgb-mt10"><?php esc_html_e("Save Changes", 'ithemeland-free-gifts-for-woo'); ?></button>
+                                <div class="wgb-settings-save-anchor"><button data-wgb-save data-wgb-settings-save type="submit" class="wgb-button wgb-button-blue wgb-float-left wgb-mt10"><?php esc_html_e("Save Changes", 'ithemeland-free-gifts-for-woo'); ?></button></div><div class="wgb-settings-save-bar" hidden></div>
                             </div>
                         </form>
                     </div>

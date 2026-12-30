@@ -1,0 +1,29 @@
+/* Shared admin chrome. Preview contents keep the appearance configured by the user. */
+body #wgb-body :is(
+    section,fieldset,table,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,button,
+    [class*="-card"],[class*="-panel"],[class*="-toolbar"],[class*="-popover"],[class*="-picker"],
+    [class*="-box"],[class*="-modal"],[class*="-dialog"],[class*="-notice"],
+    .wgb-design-preview,.wgb-feature-enable-card,.wgb-preset-identity,.wgb-preset-usage,
+    .wgb-setting-page-titles,.wgb-mobile-nav-select,.wgb-mobile-template-nav,.wgb-template-trigger,.wgb-template-option,
+    .wgb-page-chip,.select2-selection,.select2-dropdown,.button,.button-primary
+):not(:is(.wgb-cart-unit,.wgb-notice-unit,.wgb-offer-input-with-unit,.wgb-popup-unit,.wgb-promotion-size-unit,.wgb-promotion-products-number,.wgb-typography-unit,.wgb-widget-unit-input) input[type=number]:has(+ :is(b,span,select))):not(:is(.wgb-promotion-size-unit,.wgb-notice-unit) select):not(.wgb-design-preview *):not(.wgb-preview-canvas *):not(.wgb-feature-switch *){
+    border-radius:5px!important;
+}
+.wgb-settings-save-bar{border-radius:5px!important}
+
+/* Keep number inputs joined to their unit suffix. */
+body #wgb-body :is(.wgb-cart-unit,.wgb-notice-unit,.wgb-offer-input-with-unit,.wgb-popup-unit,.wgb-promotion-size-unit,.wgb-promotion-products-number,.wgb-typography-unit,.wgb-widget-unit-input) input[type=number]:has(+ :is(b,span,select)):not(.wgb-design-preview *):not(.wgb-preview-canvas *){
+    border-radius:5px 0 0 5px!important;
+}
+
+/* Compact unit selectors share the edge of their numeric input. */
+body #wgb-body :is(.wgb-promotion-size-unit,.wgb-notice-unit) select{
+    flex:0 0 52px!important;
+    width:52px!important;
+    min-width:52px!important;
+    max-width:52px!important;
+    padding-left:6px!important;
+    padding-right:20px!important;
+    border-left:0;
+    border-radius:0 5px 5px 0!important;
+}

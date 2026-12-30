@@ -1,0 +1,66 @@
+/* Admin-only edition indicators. The preview uses the same editor styles as Pro. */
+body #wgb-body .wgb-pro-badge{display:inline-flex;align-items:center;white-space:nowrap;padding:2px 6px;border-radius:4px;background:#d63638;color:#fff;font-size:10px;font-weight:600;line-height:14px;vertical-align:middle;justify-content:center;flex-shrink:0}
+body #wgb-body .wgbl-pro-preview{clear:both;margin:8px 0;border:1px solid #e1d8f6;border-radius:8px;padding:14px;background:#fff}
+body #wgb-body .wgbl-pro-preview-label{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:40px;padding:8px 10px;border:0;border-radius:4px;background:#efcece;font-size:12px;line-height:20px;color:#34313b;margin:0 0 12px}
+body #wgb-body .wgbl-pro-preview input:disabled,body #wgb-body .wgbl-pro-preview select:disabled,body #wgb-body .wgbl-pro-preview textarea:disabled{opacity:1;color:#515065;background-color:#faf9fc;cursor:not-allowed}
+body #wgb-body .wgbl-pro-preview button:disabled{cursor:not-allowed;opacity:.75}
+body #wgb-body .wgbl-pro-preview form{pointer-events:none}
+body #wgb-body .wgbl-template-picker{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+body #wgb-body .wgbl-template-picker a{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid #ddd5ef;border-radius:6px;text-decoration:none;color:#454052;background:#fff;font-size:12px}
+body #wgb-body .wgbl-template-picker a.is-active{border-color:#6b3cf1;background:#f5f0ff;color:#5f2bd2}
+body #wgb-body .wgbl-template-toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e7e1f1}
+body #wgb-body .wgb-shortcode-subtabs{display:flex;gap:12px;padding:12px 0}
+body #wgb-body .wgb-shortcode-subtabs a{padding:8px 12px;text-decoration:none;border-radius:5px}
+body #wgb-body .wgb-shortcode-subtabs a.is-active{background:#f1eaff;color:#632deb}
+body #wgb-body input[type=checkbox]{box-sizing:border-box;flex:0 0 16px;width:16px;min-width:16px;height:16px;min-height:16px;padding:0;vertical-align:middle}
+body #wgb-body .wgbl-pro-preview [hidden]{display:none!important}
+body #wgb-body .wgb-form-group select+.wgb-button{margin-left:12px}
+@media(max-width:782px){body #wgb-body .wgbl-template-toolbar{flex-wrap:wrap;gap:10px}body #wgb-body .wgbl-pro-preview{padding:10px}body #wgb-body .wgbl-pro-preview-label{flex-wrap:wrap}}
+body #wgb-body .wgb-shortcode-subtabs{clear:both;width:100%;box-sizing:border-box}
+body #wgb-body .wgbl-pro-preview{display:flow-root;width:100%;box-sizing:border-box}
+body #wgb-body .wgb-header-left{display:flex;gap:12px}
+body #wgb-body .wgbl-free-generator .wgb-shortcode-generator__settings>label{display:block;margin:16px 0 8px;font-weight:600}body #wgb-body .wgbl-free-generator .wgb-shortcode-generator__settings>select{display:block;width:100%;max-width:none;min-height:32px}
+body #wgb-body .wgbl-generator-stage{padding:24px;min-height:300px;max-width:100%;margin:auto;transition:max-width .2s}
+body #wgb-body .wgbl-generator-stage[data-device=tablet]{max-width:550px}body #wgb-body .wgbl-generator-stage[data-device=mobile]{max-width:340px}
+body #wgb-body .wgbl-sample-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}body #wgb-body .wgbl-sample-products article{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #e3dfec;border-radius:6px;text-align:center}body #wgb-body .wgbl-sample-products .wgb-preview-product-image{height:100px;display:block;width:100%;background-size:contain;background-repeat:no-repeat;background-position:center}
+body #wgb-body .wgbl-sample-products small{color:#6740e8}body #wgb-body .wgbl-sample-products button{padding:8px;background:#6842ff;color:#fff;border:0;border-radius:4px;cursor:default}body #wgb-body .wgbl-generator-stage[data-device=tablet] .wgbl-sample-products{grid-template-columns:repeat(2,minmax(0,1fr))}body #wgb-body .wgbl-generator-stage[data-device=mobile] .wgbl-sample-products{grid-template-columns:1fr}body #wgb-body .wgbl-generator-stage[data-layout=datatable] .wgbl-sample-products{grid-template-columns:1fr}body #wgb-body .wgbl-generator-stage[data-layout=datatable] article{display:grid;grid-template-columns:60px 1fr auto;align-items:center}body #wgb-body .wgbl-generator-stage[data-layout=datatable] article i{height:60px!important}body #wgb-body .wgbl-generator-stage[data-layout=dropdown] .wgbl-sample-products{display:none}body #wgb-body .wgbl-generator-stage .wgbl-sample-dropdown{width:100%;margin:16px 0}body #wgb-body .wgbl-generator-stage [hidden]{display:none}
+body #wgb-body .wgb-setting-page-title-pro{display:inline-flex;padding:2px 6px;border-radius:4px;background:transparent;color:#e32626;font-size:10px;line-height:1.5}
+body #wgb-body .wgbl-rule-promotion-title input:disabled,body #wgb-body .wgbl-rule-promotion-template select:disabled{color:#666;background:#faf9fc;cursor:not-allowed}
+body #wgb-body .wgbl-free-generator .wgb-shortcode-generator__result{margin-top:22px;display:grid;gap:12px}
+body #wgb-body .wgbl-free-generator .wgb-shortcode-generator__result code{overflow-wrap:anywhere;white-space:pre-wrap}
+body #wgb-body .wgbl-pro-preview .wgb-notice-switch input,body #wgb-body .wgbl-pro-preview .wgb-widget-switch input,body #wgb-body .wgbl-pro-preview .wgb-feature-switch input{opacity:0!important}
+body #wgb-body .wgbl-templates-page .wgbl-pro-preview{border:0;padding:0;margin:0;background:transparent}
+body #wgb-body .wgbl-templates-page .wgbl-pro-preview-label{margin:16px 0 12px}
+body #wgb-body .wgbl-templates-page .wgb-preset-editor{padding-top:0}
+body #wgb-body .wgb-notice-heading h3 .wgb-pro-badge,body #wgb-body .wgbl-pro-preview-label .wgb-pro-badge{font-size:11px;font-weight:600}
+body #wgb-body .wgbl-templates-page .wgb-template-toolbar{margin-top:0}
+body #wgb-body .wgbl-standalone-preview>.wgbl-pro-preview{border:0;border-radius:0;padding:0;margin:0;background:transparent}
+body #wgb-body .wgbl-standalone-preview>.wgbl-pro-preview>.wgbl-pro-preview-label{margin-top:16px}
+body #wgb-body .wgbl-templates-page [hidden]{display:none!important}
+body #wgb-body .wgbl-templates-page .wgb-preset-actions button:disabled{cursor:not-allowed}
+body #wgb-body .wgbl-templates-page .wgb-preset-fields input[type=color]{width:64px;max-width:100%;height:34px}
+body #wgb-body .wgbl-dropdown-layout{display:flex;align-items:center;gap:8px;margin:12px 0}
+
+body #wgb-body .wgbl-pro-preview .wgb-promotion-type-options label input:disabled{opacity:0!important}
+
+body #wgb-body .wgb-promotion-type-options .wgbl-promotion-type-link{display:block;padding:7px 13px;font-size:12px;border:1px solid #dce0e9;border-radius:7px;white-space:nowrap;text-decoration:none;color:inherit}
+body #wgb-body .wgb-promotion-type-options .wgbl-promotion-type-link.is-active{border-color:#6548f5;background:#f0edff;color:#5637e7}
+
+/* Keep the Classic button controls together below their full-width heading. */
+body #wgb-body .wgb-gift-legacy-display-settings .wgbl-classic-button-colors{grid-column:1/-1;float:none;width:100%;min-width:0;margin-top:6px;border:1px solid #e1e3e8;border-radius:5px;box-sizing:border-box;background:#fff;overflow:hidden}
+body #wgb-body .wgbl-classic-button-colors>.wgbl-classic-button-colors__heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px;float:none;width:100%;box-sizing:border-box;margin:0;padding:11px 14px;border-bottom:1px solid #e1e3e8;background:#f7f7f9;color:#263247;font-size:13px;font-weight:600;line-height:20px}
+body #wgb-body .wgbl-classic-button-colors__heading .wgb-pro-badge{margin:0;vertical-align:middle}
+body #wgb-body .wgbl-classic-button-colors__fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:10px 16px;padding:14px;box-sizing:border-box;min-width:0}
+body #wgb-body .wgbl-classic-button-colors__fields>label{display:flex!important;align-items:center;justify-content:space-between;gap:10px;float:none!important;width:100%!important;min-width:0;margin:0!important;padding:8px 10px;box-sizing:border-box;border:1px solid #e7e8ec;border-radius:4px;background:#fff}
+body #wgb-body .wgbl-classic-button-colors__fields>label>span{display:block;min-width:0;margin:0;line-height:18px;font-size:12px;color:#334155}
+body #wgb-body .wgbl-classic-button-colors__fields input[type=color]{flex:0 0 60px;float:none!important;width:60px!important;min-width:60px!important;max-width:60px!important;height:32px;min-height:32px;margin:0!important;padding:3px;border:1px solid #c8cdd5;border-radius:4px;box-sizing:border-box;cursor:pointer}
+body #wgb-body .wgb-cart-layout-group__heading>strong{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+body #wgb-body .wgb-cart-layout-group__heading>strong .wgb-pro-badge{margin:0;vertical-align:middle}
+@media(max-width:850px){body #wgb-body .wgbl-classic-button-colors__fields{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row}}
+@media(max-width:480px){body #wgb-body .wgbl-classic-button-colors__fields{grid-template-columns:minmax(0,1fr);padding:12px;gap:8px}}
+
+/* The Classic button heading is outside the settings grid, on its own row. */
+body #wgb-body .wgb-gift-legacy-display-settings>.wgbl-classic-button-colors{display:block;clear:both;float:none!important;width:100%!important;margin-top:14px}
+body #wgb-body .wgb-gift-legacy-display-settings>.wgbl-classic-button-colors>.wgbl-classic-button-colors__heading{clear:both;flex:none;width:100%!important;float:none!important}
+/* Also keep older rendered headings full-width while templates refresh. */
+body #wgb-body .wgb-gift-legacy-display-settings>.wgb-preset-fields>h4{grid-column:1/-1;flex:0 0 100%;clear:both;float:none!important;width:100%!important;box-sizing:border-box;display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:10px 0;line-height:20px}

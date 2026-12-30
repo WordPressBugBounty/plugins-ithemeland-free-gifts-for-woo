@@ -6,9 +6,7 @@ include WGBL_VIEWS_DIR . "layout/header.php"; ?>
     <div class="wgb-tabs wgb-tabs-main">
         <div class="wgb-tabs-navigation">
             <nav class="wgb-tabs-navbar">
-                <ul class="wgb-tabs-list" data-content-id="wgb-main-tabs-contents">
-                    <?php include WGBL_VIEWS_DIR . 'layout/tabs_title.php' ?>
-                </ul>
+                <?php include WGBL_VIEWS_DIR . 'layout/main-navigation.php'; ?>
             </nav>
         </div>
         <div class="wgb-tabs-contents" id="wgb-main-tabs-contents">
@@ -20,6 +18,10 @@ include WGBL_VIEWS_DIR . "layout/header.php"; ?>
                             include WGBL_VIEWS_DIR . "alerts/flush_message.php";
                         }
                         ?>
+                        <div class="wgbl-pro-preview-label">
+                            <?php echo \ITFreeGift\classes\admin\Workspace::badge(); ?>
+                            <?php esc_html_e('Try Pro settings in the live preview. Pro changes are not saved or applied to your store.', 'ithemeland-free-gifts-for-woo'); ?>
+                        </div>
                         <form action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="POST" id="wgb-offer-rules-form">
                             <?php wp_nonce_field('wgb_post_nonce'); ?>
                             <input type="hidden" name="action" value="wgb_save_offer_rules">
@@ -43,11 +45,13 @@ include WGBL_VIEWS_DIR . "layout/header.php"; ?>
                             </div>
                             <div class="wgb-col-12" style="padding: 0 !important;">
                                 <p class="wgb-empty-rules-box" style="<?php echo (!empty($rules['items'])) ? 'display:none' : ''; ?>"><?php esc_html_e("No offer configured.", 'ithemeland-free-gifts-for-woo'); ?></p>
+                            </div>
+                            <div class="wgb-offer-save-anchor"><div class="wgb-offer-save-bar">
                                 <button type="button" class="wgb-button wgb-button-white-green wgb-float-right wgb-add-offer-rule wgb-mt10" style="margin-right: 0 !important;"><?php esc_html_e("Add Offer", 'ithemeland-free-gifts-for-woo'); ?></button>
-                                <button type="button" class="wgb-button wgb-button-blue wgb-float-left wgb-mt10" id="wgb-offer-rules-save-changes"><?php esc_html_e("Save Changes", 'ithemeland-free-gifts-for-woo'); ?></button>
+                                <button data-wgb-save type="button" class="wgb-button wgb-button-blue wgb-float-left wgb-mt10" id="wgb-offer-rules-save-changes"><?php esc_html_e("Save Changes", 'ithemeland-free-gifts-for-woo'); ?></button>
                             </div>
                             <textarea name="option_values" id="wgb-option-values" style="display: none !important;"></textarea>
-                        </form>
+                        </div></form>
                     </div>
                 </div>
             </div>

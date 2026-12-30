@@ -32,7 +32,7 @@ class Rules_Controller
         $tabs_title = apply_filters('itfreegift_rules_main_tabs_title', [
             'rules' => esc_html__('Rules', 'ithemeland-free-gifts-for-woo'),
             'settings' => esc_html__('Settings', 'ithemeland-free-gifts-for-woo'),
-            'shortcodes' => esc_html__('Shortcodes', 'ithemeland-free-gifts-for-woo'),
+            'shortcodes' => esc_html__('Shortcode', 'ithemeland-free-gifts-for-woo'),
             'reports' => esc_html__('Reports', 'ithemeland-free-gifts-for-woo'),
         ]);
         $tabs_content = apply_filters('itfreegift_rules_main_tabs_content', [
@@ -125,8 +125,11 @@ class Rules_Controller
             'general' => esc_html__('General', 'ithemeland-free-gifts-for-woo'),
             'cart_page' => esc_html__('Cart Page', 'ithemeland-free-gifts-for-woo'),
             'checkout_page' => esc_html__('Checkout Page', 'ithemeland-free-gifts-for-woo'),
+            'floating_widget' => esc_html__('Floating Widget', 'ithemeland-free-gifts-for-woo'),
+            'popup' => esc_html__('Gift Popup', 'ithemeland-free-gifts-for-woo'),
             'localization' => esc_html__('Localization', 'ithemeland-free-gifts-for-woo'),
             'promotion' => esc_html__('Promotion', 'ithemeland-free-gifts-for-woo'),
+            'appearance' => esc_html__('Appearance Templates', 'ithemeland-free-gifts-for-woo'),
         ]);
 
         $flush_message_repository = new Flush_Message();
@@ -138,6 +141,11 @@ class Rules_Controller
         // is rendered back into its form after the page reloads.
         $settings = $itfreegift_settings;
         $localization = $setting_repository->get_localization();
+
+        if (in_array($_GET['sub-tab'], ['appearance', 'floating_widget', 'popup'], true)) {
+            \ITFreeGift\classes\admin\Workspace::render($itfreegift_settings, $settings_tabs_title);
+            return;
+        }
 
         switch ($_GET['sub-tab']) { //phpcs:ignore
             case 'general':

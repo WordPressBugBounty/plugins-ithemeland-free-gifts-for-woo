@@ -469,14 +469,17 @@ $itfreegift_rule_item['method'] = (!empty($itfreegift_rule_item['method'])) ? $i
             </div>
             <div class="wgb-col-12" data-type="promotion" style="<?php echo (!in_array($itfreegift_rule_item['method'], ['subtotal', 'subtotal_repeat'])) ? 'display: none;' : ''; ?>">
                 <div class="wgb-rule-section">
-                    <h3 style="width: auto;"><?php esc_html_e('Promotion Message', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626"><?php esc_html_e('In Pro Version', 'ithemeland-free-gifts-for-woo'); ?></span></h3>
+                    <div class="wgb-promotion-heading"><h3 style="width: auto;"><?php esc_html_e('Promotion Message', 'ithemeland-free-gifts-for-woo'); ?> - <span style="color: #e32626"><?php esc_html_e('In Pro Version', 'ithemeland-free-gifts-for-woo'); ?></span></h3>
                     <label class="wgb-toggleWrapper" style="margin-left: 20px;">
                         <input type="checkbox" class="wgb-promotion-toggle" id="wgb-promotionToggle-<?php echo esc_attr($itfreegift_rule_id); ?>" name="rule[<?php echo esc_attr($itfreegift_rule_id); ?>][promotion][enabled]" value="1" <?php echo (!empty($itfreegift_rule_item['promotion']['enabled'])) ? 'checked="checked"' : ''; ?>>
                         <span></span>
                     </label>
-                    <div class="wgb-rule-section-content wgb-promotion-section-dependent">
-                        <div class="wgb-form-group">
-                            <div class="wgb-col-2-5" data-type="promotion-subtotal" style="display: block;">
+                            <a href="<?php echo esc_url(WGBL_MAIN_PAGE . '&tab=settings&sub-tab=promotion'); ?>" class="wgb-button wgb-button-white-green wgb-promotion-settings">
+                                <?php esc_html_e('For configure go to settings', 'ithemeland-free-gifts-for-woo'); ?> <i class="dashicons dashicons-arrow-right-alt" style="font-size: 13px;line-height: 30px;float: right;padding: 0;margin: 0;"></i>
+                            </a>
+                    </div><div class="wgb-rule-section-content wgb-promotion-section-dependent"<?php echo empty($itfreegift_rule_item['promotion']['enabled']) ? ' style="display: none;"' : ''; ?>>
+                        <div class="wgb-form-group wgb-promotion-fields">
+                            <div class="wgb-promotion-threshold" data-type="promotion-subtotal" style="display: block;">
                                 <div style="display: inline-flex;">
                                     <label><?php esc_html_e('Display From', 'ithemeland-free-gifts-for-woo'); ?></label>
                                     <span class="wgb-tooltip">?
@@ -485,20 +488,36 @@ $itfreegift_rule_item['method'] = (!empty($itfreegift_rule_item['method'])) ? $i
                                 </div>
                                 <input type="number" name="rule[<?php echo esc_attr($itfreegift_rule_id); ?>][promotion][from]" class="wgb-input" value="<?php echo !empty($itfreegift_rule_item['promotion']['from']) ? esc_attr($itfreegift_rule_item['promotion']['from']) : ''; ?>" placeholder="<?php esc_html_e('Enter price...', 'ithemeland-free-gifts-for-woo'); ?>">
                                 <p style="line-height: 30px;">
-                                    <?php esc_html_e('leave blank to ignore', 'ithemeland-free-gifts-for-woo'); ?>
+                                    <?php esc_html_e('leave blank to ignore promotion', 'ithemeland-free-gifts-for-woo'); ?>
                                 </p>
                             </div>
-                            <div class="wgb-col-6" style="display: block;" data-type="promotion-subtotal">
+                            <div class="wgb-promotion-title" style="display: block;" data-type="promotion-subtotal">
+                                <label for="wgb-rule-promotion-title-<?php echo esc_attr($itfreegift_rule_id); ?>"><?php esc_html_e('Title (optional)', 'ithemeland-free-gifts-for-woo'); ?></label>
+                                <input type="text" id="wgb-rule-promotion-title-<?php echo esc_attr($itfreegift_rule_id); ?>" form="wgbl-pro-preview-sandbox" class="wgb-input" value="" placeholder="<?php esc_attr_e('Leave blank to show only the message', 'ithemeland-free-gifts-for-woo'); ?>">
+                                <p><?php esc_html_e('e.g. You are close to a free gift!', 'ithemeland-free-gifts-for-woo'); ?></p>
+                                </div><div class="wgb-promotion-message" data-type="promotion-subtotal">
                                 <label><?php esc_html_e('Message', 'ithemeland-free-gifts-for-woo'); ?></label>
-                                <textarea name="rule[<?php echo esc_attr($itfreegift_rule_id); ?>][promotion][subtotal_message]" style="width: 100%; height: 60px; padding: 8px;" placeholder="<?php esc_html_e('Spend just {difference_amount} more to receive your free gift!', 'ithemeland-free-gifts-for-woo'); ?>"><?php echo !empty($itfreegift_rule_item['promotion']['subtotal_message']) ? esc_attr($itfreegift_rule_item['promotion']['subtotal_message']) : ''; ?></textarea>
+                                <textarea name="rule[<?php echo esc_attr($itfreegift_rule_id); ?>][promotion][subtotal_message]" style="width: 100%; height: 60px; padding: 8px;"><?php echo !empty($itfreegift_rule_item['promotion']['subtotal_message']) ? esc_attr($itfreegift_rule_item['promotion']['subtotal_message']) : ''; ?></textarea>
                                 <p>
                                     <?php esc_html_e('{difference_amount} -> Difference amount to get gift', 'ithemeland-free-gifts-for-woo'); ?>
                                 </p>
                                 <p>
-                                    <?php esc_html_e('Eg: Spend {difference_amount} more and get a your gift', 'ithemeland-free-gifts-for-woo'); ?>
+                                    <?php esc_html_e('e.g. Spend {difference_amount} more and get a your gift', 'ithemeland-free-gifts-for-woo'); ?>
                                 </p>
-
                             </div>
+
+                            <div class="wgb-rule-promotion-template">
+                                <label for="wgb-rule-promotion-template-<?php echo esc_attr($itfreegift_rule_id); ?>"><?php esc_html_e('Promotion Template', 'ithemeland-free-gifts-for-woo'); ?></label>
+                                <div class="wgb-rule-promotion-template-control">
+                                    <select id="wgb-rule-promotion-template-<?php echo esc_attr($itfreegift_rule_id); ?>" form="wgbl-pro-preview-sandbox">
+                                        <option><?php esc_html_e('Promotion Design', 'ithemeland-free-gifts-for-woo'); ?></option>
+                                    </select>
+                                    <a class="wgb-button wgb-button-white wgb-rule-promotion-template-manage" href="<?php echo esc_url(WGBL_MAIN_PAGE . '&tab=settings&sub-tab=appearance&template-type=promotion'); ?>"><?php esc_html_e('Manage Templates', 'ithemeland-free-gifts-for-woo'); ?></a>
+                                </div>
+                                <p class="wgb-description"><?php esc_html_e('This template is used only by this promotion rule.', 'ithemeland-free-gifts-for-woo'); ?></p>
+                            </div>
+
+
                         </div>
                     </div>
                 </div>

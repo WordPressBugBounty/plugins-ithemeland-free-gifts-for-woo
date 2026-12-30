@@ -10,6 +10,7 @@ if (!defined('ABSPATH')) {
 
 use ITFreeGift\classes\helpers\Notice;
 use ITFreeGift\frontend\classes\services\apply_rule\CheckRuleCondition;
+use ITFreeGift\frontend\classes\services\apply_rule\GiftCartValidation;
 
 class iThemeland_front_order
 {
@@ -36,6 +37,13 @@ class iThemeland_front_order
         // CartSchema validates the cart before taking its item snapshot. This
         // covers add/update/remove, batch requests and GET using the same state.
         add_action('woocommerce_store_api_cart_errors', array($this, 'synchronize_store_api_cart_response'), 1, 2);
+        add_filter('woocommerce_add_cart_item_data', [$this, 'validate_gift_add_to_cart'], PHP_INT_MAX, 4);
+        add_action('woocommerce_before_calculate_totals', [$this, 'discard_malformed_gifts'], -PHP_INT_MAX);
+        add_action('woocommerce_cart_loaded_from_session', [$this, 'revalidate_loaded_gifts'], 30);
+        add_action('woocommerce_after_checkout_validation', [$this, 'validate_checkout_gifts'], PHP_INT_MAX, 2);
+        add_action('woocommerce_checkout_create_order', [$this, 'validate_order_gifts'], PHP_INT_MAX, 2);
+        add_action('woocommerce_store_api_checkout_update_order_meta', [$this, 'validate_order_gifts'], PHP_INT_MAX);
+        add_action('woocommerce_store_api_checkout_order_processed', [$this, 'validate_order_gifts'], PHP_INT_MAX);
 
         add_action('wp', array($this, 'pw_add_free_gifts'));
 
@@ -93,6 +101,7 @@ class iThemeland_front_order
 
     public function display_gift_for_checkout()
     {
+        if (is_checkout() && itfreegift_is_block_checkout()) return;
         $layout = $this->settings['checkout_layout'] ?? 'carousel';
         echo do_shortcode('[itg_gift_products type="' . esc_attr($layout) . '"]');
     }
@@ -145,10 +154,20 @@ class iThemeland_front_order
         if (WC()->cart->get_cart_contents_count() == 0) {
             return;
         }
+        $protected_ids = GiftCartValidation::protected_product_ids();
+        foreach (WC()->cart->get_cart() as $key => $item) {
+            $product_id = (int) (!empty($item['variation_id']) ? $item['variation_id'] : ($item['product_id'] ?? 0));
+            if (!array_key_exists('it_free_gift', $item) && in_array($product_id, $protected_ids, true)
+                && !isset($item['wdr_free_product'])) {
+                WC()->cart->remove_cart_item($key);
+                Notice::add(__('A gift-only product was removed. Please select gifts through the available gift offer.', 'ithemeland-free-gifts-for-woo'), 'notice');
+            }
+        }
+
         if (!$this->check_rule_condition->pw_get_gift_for_cart_checkout()) {
             $products_removed = false;
             foreach (WC()->cart->get_cart() as $key => $value) {
-                if (!isset($value['it_free_gift'])) {
+                if (!array_key_exists('it_free_gift', $value)) {
                     continue;
                 }
                 WC()->cart->remove_cart_item($key);
@@ -171,98 +190,24 @@ class iThemeland_front_order
 
         /** Check session if time rule changed and remove automatically session **/
         $session_gift_products = itfreegift_get_removed_automatic_free_gift_products_from_session();
-        if (itfreegift_check_is_array($session_gift_products) || isset($session_gift_products['time'])) {
-            if ($this->check_rule_condition->getGiftItemVariable()['rule_time'] != $session_gift_products['time']) {
+        if (itfreegift_check_is_array($session_gift_products)) {
+            if (!isset($session_gift_products['time']) || $this->check_rule_condition->getGiftItemVariable()['rule_time'] != $session_gift_products['time']) {
                 itfreegift_unset_removed_automatic_free_gift_products_from_session();
             }
         }
 
-        $count_info = itfreegift_check_quantity_gift_in_session(WC()->cart->get_cart());
-        foreach (WC()->cart->get_cart() as $key => $value) {
-            if (!isset($value['it_free_gift'])) {
+        $allowed_quantities = $this->gift_validation_quantities();
+        foreach ($allowed_quantities as $key => $allowed) {
+            $item = WC()->cart->get_cart()[$key] ?? null;
+            if (!$item || (float) $item['quantity'] === (float) $allowed) {
                 continue;
             }
-
-            if (!isset($this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']])) {
+            if ($allowed <= 0) {
                 WC()->cart->remove_cart_item($key);
-                $show_notice = true;
-                continue;
+            } else {
+                WC()->cart->set_quantity($key, $allowed, false);
             }
-
-            $uid = $this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']]['uid'];
-
-            if ($value['it_free_gift']['time_add'] != $this->check_rule_condition->getGiftItemVariable()['rule_time']) {
-                WC()->cart->remove_cart_item($key);
-                itfreegift_unset_removed_automatic_free_gift_products_from_session();
-                $show_notice = true;
-                continue;
-            }
-
-            if (!array_key_exists($value['it_free_gift']['rule_gift_key'], $this->check_rule_condition->getGiftItemVariable()['all_gifts'])) {
-                WC()->cart->remove_cart_item($key);
-                $show_notice = true;
-                continue;
-            }
-
-            //Number Allow For Simple Method
-            $pw_number_gift_allowed = $this->check_rule_condition->getGiftItemVariable()[$uid]['pw_number_gift_allowed'];
-
-            //Number Allow For Other Method
-            if (in_array($this->check_rule_condition->getGiftItemVariable()[$uid]['method'], array(
-                'buy_x_get_x_repeat'
-            ), true) && $this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']]['base_q'] == 'ind') {
-
-                $pw_number_gift_allowed = $this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']]['q'];
-            }
-
-            //For Quantity is update
-            $quantity_gift = $value['quantity'];
-            if (
-                isset($count_info['count_rule_gift'][$value['it_free_gift']['rule_id']]['q'])
-                &&
-                (!in_array($this->check_rule_condition->getGiftItemVariable()[$uid]['method'], array('buy_x_get_x_repeat'), true) || $this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']]['base_q'] != 'ind')
-            )
-            //if(isset($count_info['count_rule_gift'][$value['it_free_gift']['rule_id']]['q']))
-            {
-                for ($i = 0; $i < $value['quantity']; $i++) {
-                    if ($count_info['count_rule_gift'][$value['it_free_gift']['rule_id']]['q'] > $pw_number_gift_allowed) {
-                        if ($count_info['count_rule_gift'][$value['it_free_gift']['rule_id']]['q'] <= 1) {
-                            WC()->cart->remove_cart_item($key);
-                            $count_info['count_rule_gift'][$value['it_free_gift']['rule_id']]['q']--;
-
-                            continue 2;
-                        } else {
-                            $quantity_gift = $quantity_gift - 1;
-                            WC()->cart->set_quantity($key, $quantity_gift);
-
-                            $count_info['count_rule_gift'][$value['it_free_gift']['rule_id']]['q']--;
-                        }
-                    } else {
-                        //break;
-                    }
-                }
-            }
-            //For Quantity is update buy x get x ind
-            if (array_key_exists(
-                $value['it_free_gift']['rule_id'],
-                $count_info['count_rule_gift']
-            ) && $value['quantity'] > $pw_number_gift_allowed  && in_array($this->check_rule_condition->getGiftItemVariable()[$uid]['method'], array('buy_x_get_x_repeat'), true) && $this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']]['base_q'] == 'ind') {
-                //if Quantity gift is <= 1  from Quantity less , else  kola less
-                if ($value['quantity'] <= 1) {
-                    WC()->cart->remove_cart_item($key);
-                } else {
-                    WC()->cart->set_quantity($key, $pw_number_gift_allowed);
-                }
-            }
-            //check if any confuse and if item session wasn't in apply gift
-            if (!array_key_exists(
-                $value['it_free_gift']['rule_gift_key'],
-                $this->check_rule_condition->getGiftItemVariable()['all_gifts']
-            ) || count($this->check_rule_condition->getGiftItemVariable()['all_gifts'][$value['it_free_gift']['rule_gift_key']]) <= 0) {
-                $show_notice = true;
-                WC()->cart->remove_cart_item($key);
-                continue;
-            }
+            $show_notice = true;
         }
 
         if ($show_notice) {
@@ -286,10 +231,141 @@ class iThemeland_front_order
         }
     }
 
-    /**
-     * Settle Free-edition rule state before Store API or WooCommerce AJAX
-     * serializes the cart. This does not add Pro auto-add behavior to Free.
-     */
+    private function gift_validation_quantities($contents = null)
+    {
+        return GiftCartValidation::quantities(
+            $contents === null ? WC()->cart->get_cart() : $contents,
+            $this->check_rule_condition->getGiftItemVariable(),
+            $this->check_rule_condition->getGiftRuleExclude()
+        );
+    }
+
+    public function discard_malformed_gifts($cart)
+    {
+        if (!$cart) return;
+        foreach ($cart->get_cart() as $key => $item) {
+            if (array_key_exists('it_free_gift', $item) && !GiftCartValidation::valid_metadata($item['it_free_gift'])) {
+                // Removal callbacks must not dereference an invalid marker either.
+                unset($cart->cart_contents[$key]['it_free_gift']);
+                $cart->remove_cart_item($key);
+            }
+        }
+    }
+
+    public function validate_gift_add_to_cart($data, $product_id, $variation_id = 0, $quantity = 1)
+    {
+        $actual_id = (int) ($variation_id ?: $product_id);
+        if (!array_key_exists('it_free_gift', $data)) {
+            if (!isset($data['wdr_free_product']) && in_array($actual_id, GiftCartValidation::protected_product_ids(), true)) {
+                throw new \Exception(__('This product is available only through a valid gift offer.', 'ithemeland-free-gifts-for-woo'));
+            }
+            return $data;
+        }
+        if (!WC()->cart) {
+            throw new \Exception(__('This gift is no longer available.', 'ithemeland-free-gifts-for-woo'));
+        }
+        if (!$this->rule_evaluation_in_progress) {
+            $this->discard_malformed_gifts(WC()->cart);
+            $this->check_rule_condition = new CheckRuleCondition($this->getCheckRuleConditionData());
+            $this->check_rule_condition->pw_get_gift_for_cart_checkout(true);
+        }
+        $contents = WC()->cart->get_cart();
+        // A separate candidate row makes all existing rows consume their quota first.
+        $candidate_key = '__wgb_candidate';
+        while (isset($contents[$candidate_key])) $candidate_key .= '_';
+        $contents[$candidate_key] = ['product_id' => $product_id, 'variation_id' => $variation_id, 'quantity' => $quantity, 'it_free_gift' => $data['it_free_gift']];
+        $allowed = $this->gift_validation_quantities($contents);
+        if (!is_numeric($quantity) || !is_finite((float) $quantity) || (float) $quantity <= 0
+            || (float) ($allowed[$candidate_key] ?? 0) !== (float) $quantity) {
+            throw new \Exception(__('This gift or quantity is no longer available. Please review your cart.', 'ithemeland-free-gifts-for-woo'));
+        }
+        return $data;
+    }
+
+    public function revalidate_loaded_gifts($cart)
+    {
+        if (!$cart || $this->rule_evaluation_in_progress || $this->stabilizing_cart_rules) return;
+        foreach ($cart->get_cart() as $item) {
+            if (array_key_exists('it_free_gift', $item)) {
+                $this->refresh_checkout_gifts();
+                return;
+            }
+        }
+    }
+
+    private function refresh_checkout_gifts()
+    {
+        $this->discard_malformed_gifts(WC()->cart);
+        $this->check_rule_condition = new CheckRuleCondition($this->getCheckRuleConditionData());
+        $this->check_rule_condition->pw_get_gift_for_cart_checkout(true);
+        WC()->cart->calculate_totals();
+    }
+
+    public function validate_checkout_gifts($data, $errors)
+    {
+        if (!WC()->cart) return;
+        $before = $this->get_gift_cart_state_signature();
+        $this->refresh_checkout_gifts();
+        if ($before !== $this->get_gift_cart_state_signature()) {
+            $errors->add('wgb_gifts_changed', __('Your available gifts have changed. Please review your cart and place the order again.', 'ithemeland-free-gifts-for-woo'));
+        }
+    }
+
+    /** Compare the actual order against a fresh cart allocation before it can be paid. */
+    public function validate_order_gifts($order, $data = [])
+    {
+        if (!WC()->cart || !is_object($order)) return;
+        $this->refresh_checkout_gifts();
+        $allowed = $this->gift_validation_quantities();
+        $expected = [];
+        $external_gifts = [];
+        foreach (WC()->cart->get_cart() as $key => $item) {
+            if (!array_key_exists('it_free_gift', $item) && isset($item['wdr_free_product'])) {
+                $id = (int) (!empty($item['variation_id']) ? $item['variation_id'] : $item['product_id']);
+                $external_gifts[$id] = ($external_gifts[$id] ?? 0) + $item['quantity'];
+            }
+            if (!array_key_exists('it_free_gift', $item)) continue;
+            if ((float) ($allowed[$key] ?? 0) !== (float) $item['quantity']) {
+                $this->reject_gift_order(__('Your available gifts have changed. Please review your cart and place the order again.', 'ithemeland-free-gifts-for-woo'));
+            }
+            $meta = $item['it_free_gift'];
+            $id = (int) (!empty($item['variation_id']) ? $item['variation_id'] : $item['product_id']);
+            $signature = wp_json_encode([$id, (string) $meta['rule_id'], $meta['method']]);
+            $expected[$signature] = ($expected[$signature] ?? 0) + $item['quantity'];
+        }
+        $actual = [];
+        $protected_ids = GiftCartValidation::protected_product_ids();
+        foreach ($order->get_items() as $item) {
+            $id = (int) ($item->get_variation_id() ?: $item->get_product_id());
+            if ($item->get_meta('_free_gift') !== 'yes') {
+                if (in_array($id, $protected_ids, true)) {
+                    if ($item->get_quantity() > ($external_gifts[$id] ?? 0)) {
+                        $this->reject_gift_order(__('This product is available only through a valid gift offer.', 'ithemeland-free-gifts-for-woo'));
+                    }
+                    $external_gifts[$id] -= $item->get_quantity();
+                }
+                continue;
+            }
+            $signature = wp_json_encode([$id, (string) $item->get_meta('_rule_id_free_gift'), $item->get_meta('_free_gift_method')]);
+            $actual[$signature] = ($actual[$signature] ?? 0) + $item->get_quantity();
+        }
+        ksort($actual);
+        ksort($expected);
+        if ($actual != $expected) {
+            $this->reject_gift_order(__('Your available gifts have changed. Please review your cart and place the order again.', 'ithemeland-free-gifts-for-woo'));
+        }
+    }
+
+    private function reject_gift_order($message)
+    {
+        if ((doing_action('woocommerce_store_api_checkout_update_order_meta') || doing_action('woocommerce_store_api_checkout_order_processed'))
+            && class_exists('Automattic\\WooCommerce\\StoreApi\\Exceptions\\RouteException')) {
+            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('wgb_invalid_gift', $message, 400);
+        }
+        throw new \Exception($message);
+    }
+
+    /** Settle Free-edition cart state before an AJAX or Store API response. */
     public function synchronize_store_api_cart_after_add($cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data)
     {
         if ($this->rule_evaluation_in_progress || $this->stabilizing_cart_rules || !function_exists('WC') || !WC() || !is_object(WC()->cart)) {
@@ -346,13 +422,9 @@ class iThemeland_front_order
 
         $gift_state = array();
         foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-            if (!isset($cart_item['it_free_gift'])) {
-                continue;
-            }
-
             $gift_state[$cart_item_key] = array(
                 'quantity' => isset($cart_item['quantity']) ? (float) $cart_item['quantity'] : 0,
-                'gift' => $cart_item['it_free_gift'],
+                'gift' => $cart_item['it_free_gift'] ?? null,
             );
         }
         ksort($gift_state);
@@ -429,6 +501,7 @@ class iThemeland_front_order
 
     public function display_gifts_bottom_cart()
     {
+        if (is_cart() && itfreegift_is_block_cart()) return;
         global $woocommerce;
 
         $is_child = false;
@@ -535,6 +608,7 @@ class iThemeland_front_order
 
     public function display_gifts_in_Coupon_dropdown()
     {
+        if (is_cart() && itfreegift_is_block_cart()) return;
         $atts = [
             'gift_rule_exclude'   => $this->check_rule_condition->getGiftRuleExclude(),
             'quantity_products_in_cart' => $this->check_rule_condition->getProductQtyInCart(),

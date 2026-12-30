@@ -45,6 +45,7 @@ class WGBL
         }
 
         add_action('admin_enqueue_scripts', [$this, 'load_assets']);
+        add_action('admin_post_wgb_save_classic_template', ['ITFreeGift\\classes\\admin\\Workspace', 'save_classic']);
 
         add_filter('safe_style_css', function ($styles) {
             $styles[] = 'display';
@@ -132,7 +133,8 @@ class WGBL
             wp_enqueue_style('wgb-tipsy', WGBL_CSS_URL . 'common/jquery.tipsy.css', [], WGBL_VERSION);
             wp_enqueue_style('wgb-sweetalert', WGBL_CSS_URL . 'common/sweetalert.css', [], WGBL_VERSION);
             wp_enqueue_style('wgb-datetimepicker', WGBL_CSS_URL . 'common/jquery.datetimepicker.css', [], WGBL_VERSION);
-            wp_enqueue_style('wgb-main', WGBL_CSS_URL . 'common/style.css', [], WGBL_VERSION);
+            wp_enqueue_style('wgb-main', WGBL_CSS_URL . 'common/style.css', [], filemtime(WGBL_ASSETS_DIR . 'css/common/style.css'));
+            wp_enqueue_style('wgb-select2-admin', WGBL_CSS_URL . 'common/select2-admin.css', ['wgb-select2', 'wgb-main'], filemtime(WGBL_ASSETS_DIR . 'css/common/select2-admin.css'));
 
             // Scripts
             wp_enqueue_script('wgb-functions', WGBL_JS_URL . 'common/functions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
@@ -157,16 +159,18 @@ class WGBL
                 // Styles
                 wp_enqueue_style('wgb-rules-main', WGBL_CSS_URL . 'rules/style.css', [], WGBL_VERSION);
 
-                // Scripts
-                wp_enqueue_script('wgb-rules-form-conditions', WGBL_JS_URL . 'rules/form_data/common/conditions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-rules-form-get', WGBL_JS_URL . 'rules/form_data/common/get.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-rules-form-products_buy', WGBL_JS_URL . 'rules/form_data/common/products_buy.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-rules-form-quantities', WGBL_JS_URL . 'rules/form_data/common/quantities.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-rules-form-methods', WGBL_JS_URL . 'rules/form_data/methods.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-rules-functions', WGBL_JS_URL . 'rules/functions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-rules-main', WGBL_JS_URL . 'rules/main.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_localize_script('wgb-rules-main', 'WGBL_RULES_DATA', $this->get_rules_js_data());
-                wp_enqueue_script('jquery-ui-sortable');
+                if (!isset($_GET['tab'], $_GET['sub-tab']) || $_GET['tab'] !== 'settings' || !in_array($_GET['sub-tab'], ['appearance', 'popup', 'floating_widget'], true)) {
+                    // Scripts
+                    wp_enqueue_script('wgb-rules-form-conditions', WGBL_JS_URL . 'rules/form_data/common/conditions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_enqueue_script('wgb-rules-form-get', WGBL_JS_URL . 'rules/form_data/common/get.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_enqueue_script('wgb-rules-form-products_buy', WGBL_JS_URL . 'rules/form_data/common/products_buy.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_enqueue_script('wgb-rules-form-quantities', WGBL_JS_URL . 'rules/form_data/common/quantities.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_enqueue_script('wgb-rules-form-methods', WGBL_JS_URL . 'rules/form_data/methods.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_enqueue_script('wgb-rules-functions', WGBL_JS_URL . 'rules/functions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_enqueue_script('wgb-rules-main', WGBL_JS_URL . 'rules/main.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                    wp_localize_script('wgb-rules-main', 'WGBL_RULES_DATA', $this->get_rules_js_data());
+                    wp_enqueue_script('jquery-ui-sortable');
+                }
             }
 
             // load assets for reports
@@ -182,16 +186,17 @@ class WGBL
                 wp_enqueue_script('wgb-chartjs', WGBL_JS_URL . 'common/chartjs/chart.umd.min.js', [], WGBL_VERSION, true);
                 wp_enqueue_script('wgb-chartjs-adapter-date-fns', WGBL_JS_URL . 'common/chartjs/chartjs-adapter-date-fns.js', ['wgb-chartjs'], WGBL_VERSION); //phpcs:ignore
                 wp_enqueue_script('wgb-reports-datatable', WGBL_JS_URL . 'common/jquery.dataTables.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-datatable-buttons', WGBL_JS_URL . 'common/dataTables.buttons.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                wp_enqueue_script('wgb-reports-datatable-buttons', WGBL_JS_URL . 'common/dataTables.buttons.min.js', ['wgb-reports-datatable', 'wgb-reports-jszip', 'wgb-reports-vfs-fonts'], WGBL_VERSION); //phpcs:ignore
                 wp_enqueue_script('wgb-reports-pdfmake', WGBL_JS_URL . 'common/pdfmake.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
                 wp_enqueue_script('wgb-reports-jszip', WGBL_JS_URL . 'common/jszip.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-vfs-fonts', WGBL_JS_URL . 'common/vfs_fonts.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-buttons-html5', WGBL_JS_URL . 'common/buttons.html5.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-buttons-print', WGBL_JS_URL . 'common/buttons.print.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-buttons-flash', WGBL_JS_URL . 'common/buttons.flash.min.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                wp_enqueue_script('wgb-reports-vfs-fonts', WGBL_JS_URL . 'common/vfs_fonts.js', ['wgb-reports-pdfmake'], WGBL_VERSION); //phpcs:ignore
+                wp_enqueue_script('wgb-reports-buttons-html5', WGBL_JS_URL . 'common/buttons.html5.min.js', ['wgb-reports-datatable-buttons'], WGBL_VERSION); //phpcs:ignore
+                wp_enqueue_script('wgb-reports-buttons-print', WGBL_JS_URL . 'common/buttons.print.min.js', ['wgb-reports-datatable-buttons'], WGBL_VERSION); //phpcs:ignore
                 wp_enqueue_script('wgb-reports-daterangepicker', WGBL_JS_URL . 'common/daterangepicker.min.js', ['jquery', 'moment'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-functions', WGBL_JS_URL . 'reports/functions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
-                wp_enqueue_script('wgb-reports-main', WGBL_JS_URL . 'reports/main.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
+                wp_enqueue_style('wgb-reports-datatables-compat', WGBL_CSS_URL . 'common/datatables-compat.css', ['wgb-reports-datatable', 'wgb-reports-main'], WGBL_VERSION);
+                wp_enqueue_script('wgb-reports-datatables-compat', WGBL_JS_URL . 'common/datatables-compat.js', ['jquery', 'wgb-reports-datatable-buttons'], WGBL_VERSION);
+                wp_enqueue_script('wgb-reports-functions', WGBL_JS_URL . 'reports/functions.js', ['jquery', 'wgb-reports-datatables-compat', 'wgb-reports-buttons-html5', 'wgb-reports-buttons-print'], WGBL_VERSION); //phpcs:ignore
+                wp_enqueue_script('wgb-reports-main', WGBL_JS_URL . 'reports/main.js', ['wgb-reports-functions', 'wgb-reports-daterangepicker'], WGBL_VERSION); //phpcs:ignore
 
                 wp_localize_script('wgb-reports-main', 'WGBL_REPORTS_DATA', $this->get_reports_js_data());
             }
@@ -218,6 +223,11 @@ class WGBL
 
             if (!empty($_GET['tab']) && $_GET['tab'] == 'offer_rules') { //phpcs:ignore
                 wp_enqueue_style('wgb-offer-rules-main', WGBL_CSS_URL . 'offer_rules/style.css', [], WGBL_VERSION);
+                wp_enqueue_style('wgb-offer-rules-editor', WGBL_CSS_URL . 'offer_rules/editor.css', ['wgb-offer-rules-main'], WGBL_VERSION);
+                wp_enqueue_style('wgbl-offer-badge-preview', WGBL_CSS_URL . 'offer_rules/badge-preview.css', ['wgb-offer-rules-main'], WGBL_VERSION);
+                wp_enqueue_script('wgbl-offer-editor', WGBL_JS_URL . 'offer_rules/free-editor.js', ['jquery'], WGBL_VERSION, true);
+                wp_localize_script('wgbl-offer-editor', 'WGB_OFFER_EDITOR', ['images' => WGBL_IMAGES_URL]);
+                wp_enqueue_script('wgbl-preview-palette-cards', WGBL_JS_URL . 'admin-preview/palette-cards.js', ['jquery'], WGBL_VERSION, true);
 
                 wp_enqueue_script('wgb-offer-rules-functions', WGBL_JS_URL . 'offer_rules/functions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
                 wp_enqueue_script('wgb-offer-rules-conditions', WGBL_JS_URL . 'offer_rules/conditions.js', ['jquery'], WGBL_VERSION); //phpcs:ignore
@@ -227,6 +237,7 @@ class WGBL
             }
 
             wp_enqueue_style('wgb-responsive', WGBL_CSS_URL . 'common/responsive.css', [], WGBL_VERSION);
+            \ITFreeGift\classes\admin\Workspace::assets();
         }
 
         if (!empty($_GET['page']) && $_GET['page'] == 'wgb-license') { //phpcs:ignore

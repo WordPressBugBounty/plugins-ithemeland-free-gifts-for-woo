@@ -93,7 +93,7 @@ class WGBL_Post
     public function save_settings_general()
     {
         $this->verify_settings_nonce();
-        $this->save_posted_settings(['popup_pages']);
+        $this->save_posted_settings();
 
         $this->redirect('settings&sub-tab=general', [
             'message' => esc_html__('Your changes have been successfully saved.', 'ithemeland-free-gifts-for-woo'),
@@ -190,7 +190,11 @@ class WGBL_Post
             return;
         }
 
-        $posted_settings = Sanitizer::array($_POST['settings']); //phpcs:ignore
+        $allowed_settings = ['automatic_remove_disbale', 'carousel', 'checkout_carousel', 'checkout_desktop_columns', 'checkout_layout', 'checkout_mobile_columns', 'checkout_number_per_page', 'checkout_position', 'checkout_show_stock_quantity', 'checkout_tablet_columns', 'child', 'child_select_type', 'dashboard_date', 'desktop_columns', 'display_price', 'enable_ajax_add_to_cart', 'enabled-qty', 'gift-require-checkout', 'gift_title_Length', 'hide-addtocart', 'hide-gift', 'hide_inactive_gifts', 'layout', 'mobile_columns', 'number_per_page', 'position', 'show_description', 'show_gift_type_lable', 'show_notice_cart', 'show_notice_checkout', 'show_stock_quantity', 'tablet_columns', 'wpml_translate'];
+        $posted_settings = Sanitizer::array(array_intersect_key($_POST['settings'], array_flip($allowed_settings))); //phpcs:ignore
+        foreach (['layout', 'checkout_layout'] as $layout_key) {
+            if (isset($posted_settings[$layout_key]) && !in_array($posted_settings[$layout_key], ['grid', 'carousel', 'datatable', 'dropdown'], true)) unset($posted_settings[$layout_key]);
+        }
         if (!is_array($posted_settings)) {
             return;
         }
@@ -198,7 +202,7 @@ class WGBL_Post
         // Multi-select fields are omitted from the request when all options are
         // deselected. Store an empty array so their previous values are cleared.
         foreach ($empty_array_fields as $field_name) {
-            if (!isset($_POST['settings'][$field_name])) { //phpcs:ignore
+            if (in_array($field_name, $allowed_settings, true) && !isset($_POST['settings'][$field_name])) { //phpcs:ignore
                 $posted_settings[$field_name] = [];
             }
         }

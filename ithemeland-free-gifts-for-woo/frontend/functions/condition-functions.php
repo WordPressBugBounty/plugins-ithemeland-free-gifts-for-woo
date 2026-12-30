@@ -58,6 +58,31 @@ function itfreegift_user_capabilities($user_id)
 
 function itfreegift_get_datetime_object($date = null, $date_is_timestamp = true)
 {
+    // Empty optional inputs retain the historical "now" helper default,
+    // without passing an empty modifier to PHP 8.3+.
+    if (is_string($date)) {
+        $date = trim($date);
+        if ($date === '') {
+            $date = null;
+        }
+    }
+    if ($date !== null) {
+        if (!is_string($date) && !is_int($date) && !is_float($date)) {
+            throw new InvalidArgumentException('Invalid date/time value.');
+        }
+        $modifier = ($date_is_timestamp ? '@' : '') . $date;
+        if (strpos($modifier, "\0") !== false) {
+            throw new InvalidArgumentException('Invalid date/time value.');
+        }
+        // Reject malformed dates before modify(): older PHP emits warnings,
+        // while PHP 8.3+ throws. Relative timeframe expressions retain their
+        // historical normalization; configured condition dates are stricter.
+        $parsed = date_parse($modifier);
+        if ($parsed['error_count'] > 0) {
+            throw new InvalidArgumentException('Invalid date/time value.');
+        }
+    }
+
     if ($date !== null && $date_is_timestamp) {
         $date = '@' . $date;
     }
